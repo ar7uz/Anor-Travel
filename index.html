@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Anur Tour — boutique Silk Road travel since 2008. Private and small-group tours of Uzbekistan and the Five Stans, led by guides we've worked with for seventeen years. 500+ TripAdvisor reviews · 4.9 / 5." />
+<meta name="theme-color" content="#1a1f3a" />
+<title>Anur Tour — Boutique Silk Road Travel · Tashkent, Since 2008</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#f5ede0;
+    --paper-2:#ede5d4;
+    --paper-3:#e3d8be;
+    --ink:#1a1f3a;
+    --ink-2:#3d4564;
+    --ink-3:#6b7290;
+    --terracotta:#c1502e;
+    --terra-2:#d4663f;
+    --saffron:#e2a04a;
+    --lapis:#2a4d7a;
+    --bone:#e3d8be;
+    --line:#cbc1a8;
+    --line-dark:rgba(245,237,224,.15);
+    --muted:#847b6a;
+    --maxw:1320px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+    color:var(--ink);background:var(--paper);
+    line-height:1.55;font-weight:400;font-size:15px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+  /* Type rules */
+  .display{font-family:'Spectral',Georgia,serif;font-weight:400;letter-spacing:-.005em;line-height:1.05}
+  .label{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .mono{font-family:'IBM Plex Mono',monospace;font-feature-settings:"tnum"}
+
+  /* SCROLL PROGRESS */
+  .progress-bar{
+    position:fixed;top:0;left:0;height:2px;width:100%;
+    background:var(--terracotta);transform:scaleX(0);transform-origin:left;
+    z-index:200;
+  }
+
+  /* NAV */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(26,31,58,.85);
+    backdrop-filter:saturate(140%) blur(14px);
+    border-bottom:1px solid var(--line-dark);
+    transition:background .4s ease, border-color .4s ease;
+  }
+  .nav.light{
+    background:rgba(245,237,224,.92);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:18px}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--paper)}
+  .nav.light .brand{color:var(--ink)}
+  .brand-glyph{width:30px;height:30px}
+  .brand-text{font-family:'Spectral',serif;font-size:21px;letter-spacing:-.005em;font-weight:500}
+  .brand-text small{
+    font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:9px;
+    letter-spacing:.2em;color:var(--ink-3);
+    display:block;margin-top:-2px;text-transform:uppercase;
+  }
+  .nav.light .brand-text small{color:var(--muted)}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a:not(.nav-cta){
+    font-size:13px;font-weight:400;color:var(--paper-2);transition:color .18s;
+    font-family:'IBM Plex Sans',sans-serif;
+  }
+  .nav.light .nav-links a:not(.nav-cta){color:var(--ink-2)}
+  .nav-links a:not(.nav-cta):hover{color:var(--terra-2)}
+  .nav-cta{
+    padding:11px 22px;background:var(--terracotta);color:var(--paper)!important;
+    font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    border-radius:2px;
+    transition:background .18s, transform .18s;
+    font-family:'IBM Plex Sans',sans-serif;
+  }
+  .nav-cta:hover{background:var(--terra-2);transform:translateY(-1px)}
+
+  .lang-switch{
+    display:inline-flex;border:1px solid var(--line-dark);border-radius:2px;background:rgba(245,237,224,.06);
+  }
+  .nav.light .lang-switch{border-color:var(--line);background:rgba(245,237,224,.6)}
+  .lang-switch button{
+    padding:7px 11px;background:transparent;border:0;
+    color:var(--ink-3);font-family:'IBM Plex Mono',monospace;
+    font-size:10px;font-weight:500;letter-spacing:.16em;cursor:pointer;
+    transition:background .15s, color .15s;text-transform:uppercase;line-height:1;
+  }
+  .nav.light .lang-switch button{color:var(--muted)}
+  .lang-switch button:hover:not(.active){color:var(--terracotta)}
+  .lang-switch button.active{background:var(--terracotta);color:var(--paper)}
+
+  .menu-btn{display:none;background:none;border:0;color:inherit;font-size:22px;cursor:pointer}
+
+  /* BUTTONS */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 28px;border-radius:2px;
+    font-family:'IBM Plex Sans',sans-serif;
+    font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+    transition:background .2s, border-color .2s, color .2s;
+    cursor:pointer;will-change:transform;
+  }
+  .btn:hover{background:var(--terracotta);border-color:var(--terracotta);color:var(--paper)}
+  .btn-terra{background:var(--terracotta);border-color:var(--terracotta);color:var(--paper)}
+  .btn-terra:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .btn-ghost{background:transparent;color:var(--paper);border-color:rgba(245,237,224,.32)}
+  .btn-ghost:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .btn-ink-on-cream{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn svg{width:13px;height:13px}
+
+  /* HERO — DARK INK BG */
+  .hero{
+    position:relative;min-height:100vh;
+    background:var(--ink);color:var(--paper);
+    overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:130px 0 100px;
+  }
+  /* Topographic line texture */
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(193,80,46,.12) 0%, transparent 50%),
+      repeating-linear-gradient(45deg, transparent 0, transparent 80px, rgba(245,237,224,.04) 80px, rgba(245,237,224,.04) 81px);
+  }
+  .hero::after{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:50%;pointer-events:none;
+    background:radial-gradient(circle at 70% 50%, rgba(193,80,46,.18) 0%, transparent 60%);
+  }
+
+  /* Compass rose — mouse parallax */
+  .hero-compass{
+    position:absolute;top:50%;right:8%;transform:translateY(-50%);
+    width:340px;height:340px;pointer-events:none;
+    color:var(--terracotta);opacity:.6;will-change:transform;
+    z-index:1;
+  }
+  .hero-compass svg{width:100%;height:100%}
+  .hero-compass .needle{transform-origin:50% 50%;will-change:transform}
+
+  /* Floating coordinate labels */
+  .coord{
+    position:absolute;font-family:'IBM Plex Mono',monospace;font-size:10px;
+    color:rgba(245,237,224,.42);letter-spacing:.1em;
+    pointer-events:none;will-change:transform;z-index:1;
+  }
+  .coord:nth-child(1){top:18%;left:6%}
+  .coord:nth-child(2){top:74%;left:10%}
+  .coord:nth-child(3){top:32%;left:42%}
+  .coord:nth-child(4){bottom:14%;right:14%}
+
+  .hero-grid{
+    position:relative;z-index:3;
+    display:grid;grid-template-columns:1fr;gap:0;
+  }
+
+  .hero-eyebrow-row{
+    display:flex;align-items:center;gap:18px;margin-bottom:42px;flex-wrap:wrap;
+  }
+  .hero-eyebrow-row .ehd{flex:1;height:1px;background:rgba(245,237,224,.18);max-width:160px}
+  .hero-eyebrow-row .label{margin:0;color:var(--saffron)}
+  .hero-eyebrow-row .corner{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-3);letter-spacing:.18em;text-transform:uppercase}
+
+  .hero-title{
+    font-family:'Spectral',serif;
+    font-size:clamp(48px,7.4vw,112px);
+    line-height:1;letter-spacing:-.02em;font-weight:400;
+    color:var(--paper);
+    margin-bottom:36px;max-width:1100px;
+  }
+  .hero-title em{
+    font-family:'Spectral',serif;font-style:italic;color:var(--terra-2);font-weight:400;
+  }
+  .hero-title .ch{display:inline-block;will-change:transform,opacity}
+
+  .hero-bottom{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:end;margin-top:32px;
+  }
+  .hero-lede{
+    font-size:16px;color:var(--paper-2);line-height:1.7;
+    max-width:540px;font-weight:300;
+  }
+  .hero-lede em{font-style:italic;color:var(--terra-2)}
+
+  .hero-stats-strip{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    border-top:1px solid var(--line-dark);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .hstat{
+    padding:24px 20px 24px 0;border-right:1px solid var(--line-dark);
+  }
+  .hstat:last-child{border-right:0}
+  .hstat:nth-child(n+2){padding-left:24px}
+  .hstat .n{
+    font-family:'Spectral',serif;font-size:42px;color:var(--paper);
+    line-height:1;font-weight:400;letter-spacing:-.02em;display:block;
+  }
+  .hstat .n em{font-style:italic;color:var(--terracotta);font-size:28px;vertical-align:top}
+  .hstat .l{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:500;
+    margin-top:8px;display:block;
+  }
+
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .hero-cta .badge{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 18px;background:rgba(245,237,224,.06);border:1px solid var(--line-dark);
+    border-radius:2px;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--paper-2);
+  }
+  .hero-cta .badge svg{width:14px;height:14px;color:var(--saffron);flex-shrink:0}
+
+  /* MARQUEE — destination board */
+  .marquee-section{
+    background:var(--ink);color:var(--paper);
+    padding:48px 0;border-top:1px solid var(--line-dark);
+    overflow:hidden;
+  }
+  .marquee-wrap{
+    overflow:hidden;width:100%;
+    mask-image:linear-gradient(90deg,transparent,black 6%,black 94%,transparent);
+    -webkit-mask-image:linear-gradient(90deg,transparent,black 6%,black 94%,transparent);
+  }
+  .marquee-track{
+    display:inline-flex;gap:48px;white-space:nowrap;will-change:transform;
+    font-family:'Spectral',serif;font-style:italic;
+    font-size:clamp(40px,6vw,88px);
+    line-height:1;letter-spacing:-.015em;color:var(--paper);font-weight:400;
+    align-items:center;
+  }
+  .marquee-track span{display:inline-flex;align-items:center;gap:48px}
+  .marquee-track em{font-style:italic;color:var(--terracotta)}
+  .marquee-track .dot{
+    display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--terracotta);
+    flex-shrink:0;
+  }
+
+  /* SECTIONS */
+  section{padding:120px 0;position:relative}
+  .section-head{margin-bottom:72px;position:relative;display:grid;grid-template-columns:1fr 2fr;gap:56px;align-items:end}
+  .section-head .left{display:flex;flex-direction:column;gap:8px}
+  .section-head .left .num{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--terracotta);
+    letter-spacing:.2em;text-transform:uppercase;
+  }
+  .section-head .left::before{
+    content:"";display:block;width:36px;height:1px;background:var(--terracotta);margin-bottom:14px;
+  }
+  .section-head h2{
+    font-family:'Spectral',serif;
+    font-size:clamp(32px,4.2vw,58px);
+    line-height:1.04;letter-spacing:-.015em;font-weight:400;
+    color:var(--ink);
+  }
+  .section-head h2 em{font-style:italic;color:var(--terracotta)}
+  .section-head .intro{
+    margin-top:24px;color:var(--ink-2);font-size:15px;line-height:1.7;
+    max-width:580px;font-weight:300;
+  }
+
+  /* STORY — sticky-scroll Mumin */
+  .story{background:var(--paper);padding-bottom:160px}
+  .story-grid{
+    display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;
+  }
+  .story-sticky{position:sticky;top:110px}
+  .story-num{
+    font-family:'Spectral',serif;
+    font-size:clamp(72px,10vw,144px);
+    line-height:.86;color:var(--ink);font-weight:400;letter-spacing:-.035em;
+    display:block;
+  }
+  .story-num em{font-style:italic;color:var(--terracotta);font-size:.5em;vertical-align:top}
+  .story-num-label{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);
+    letter-spacing:.2em;text-transform:uppercase;margin-top:14px;display:block;
+  }
+  .story-meta{
+    margin-top:32px;border-top:1px solid var(--line);padding-top:24px;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .story-meta .row{
+    display:flex;justify-content:space-between;gap:12px;font-size:13px;
+  }
+  .story-meta .row .k{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .story-meta .row .v{color:var(--ink);text-align:right;font-weight:500}
+
+  .story-text{display:flex;flex-direction:column;gap:28px}
+  .story-text p{
+    font-family:'Spectral',serif;
+    font-size:clamp(17px,1.6vw,22px);line-height:1.5;
+    color:var(--ink);font-weight:400;letter-spacing:-.003em;
+  }
+  .story-text p em{font-style:italic;color:var(--terracotta)}
+  .story-text p .q{
+    font-family:'Spectral',serif;font-style:italic;
+    color:var(--terracotta);
+  }
+  .story-text .line{height:1px;background:var(--line);margin:6px 0}
+
+  /* TOURS — bento grid with 3D tilt */
+  .tours{background:var(--paper-2)}
+  .tour-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+    grid-auto-rows:auto;
+  }
+  .tour-grid .tour-1{grid-column:span 2;grid-row:span 2}
+  .tour{
+    background:var(--paper);border:1px solid var(--line);border-radius:4px;
+    padding:36px 32px 32px;
+    display:flex;flex-direction:column;gap:14px;
+    position:relative;overflow:hidden;
+    transition:border-color .25s ease;
+    will-change:transform;
+    transform-style:preserve-3d;
+    perspective:1200px;
+  }
+  .tour-1{
+    background:var(--ink);color:var(--paper);border-color:var(--ink);
+    padding:56px 48px 48px;
+    display:flex;flex-direction:column;justify-content:space-between;min-height:480px;
+  }
+  .tour-1::before{
+    content:"";position:absolute;top:-100px;right:-100px;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(193,80,46,.34) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .tour:hover{border-color:var(--terracotta)}
+  .tour-1:hover{border-color:var(--terracotta)}
+
+  .tour .num{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta);
+  }
+  .tour-1 .num{color:var(--saffron)}
+  .tour .meta-row{
+    display:flex;gap:18px;font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--muted);letter-spacing:.1em;text-transform:uppercase;
+    margin-top:4px;flex-wrap:wrap;
+  }
+  .tour-1 .meta-row{color:rgba(245,237,224,.65)}
+  .tour h3{
+    font-family:'Spectral',serif;font-weight:400;letter-spacing:-.015em;
+    line-height:1.04;
+    margin-top:6px;
+  }
+  .tour h3 em{font-style:italic;color:var(--terracotta)}
+  .tour-1 h3{font-size:clamp(36px,4vw,52px)}
+  .tour-1 h3 em{color:var(--terra-2)}
+  .tour-2 h3,.tour-3 h3,.tour-4 h3,.tour-5 h3{font-size:clamp(22px,2.2vw,28px)}
+
+  .tour .lede{
+    font-size:14px;line-height:1.65;color:var(--ink-2);font-weight:300;max-width:420px;
+  }
+  .tour-1 .lede{font-size:15px;color:var(--paper-2);max-width:480px}
+
+  .tour-stops{
+    display:flex;flex-direction:column;gap:8px;
+    margin-top:14px;
+  }
+  .tour-stops li{
+    list-style:none;display:flex;gap:10px;align-items:flex-start;
+    font-size:12px;line-height:1.5;color:var(--ink);font-weight:400;
+  }
+  .tour-1 .tour-stops li{color:var(--paper-2)}
+  .tour-stops li::before{
+    content:"";flex-shrink:0;width:5px;height:5px;border-radius:50%;background:var(--terracotta);
+    margin-top:7px;
+  }
+  .tour-1 .tour-stops li::before{background:var(--saffron)}
+
+  .tour-foot{
+    margin-top:auto;padding-top:20px;border-top:1px solid var(--line);
+    display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  }
+  .tour-1 .tour-foot{border-color:rgba(245,237,224,.18)}
+  .tour-foot .price{
+    font-family:'Spectral',serif;font-size:17px;font-style:italic;color:var(--terracotta);font-weight:500;
+  }
+  .tour-1 .tour-foot .price{color:var(--terra-2)}
+  .tour-foot a{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:6px;color:var(--ink);
+    transition:gap .2s, color .2s;
+  }
+  .tour-1 .tour-foot a{color:var(--paper)}
+  .tour-foot a:hover{gap:10px;color:var(--terracotta)}
+  .tour-1 .tour-foot a:hover{color:var(--terra-2)}
+  .tour-foot a svg{width:11px;height:11px}
+
+  /* MAP — Five Stans illustration */
+  .map-section{background:var(--ink);color:var(--paper);padding:140px 0;position:relative;overflow:hidden}
+  .map-section::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;
+    background-image:repeating-linear-gradient(0deg, transparent 0, transparent 60px, rgba(245,237,224,.06) 60px, rgba(245,237,224,.06) 61px),
+                     repeating-linear-gradient(90deg, transparent 0, transparent 60px, rgba(245,237,224,.06) 60px, rgba(245,237,224,.06) 61px);
+  }
+  .map-inner{
+    position:relative;display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:center;
+  }
+  .map-side .label{color:var(--saffron)}
+  .map-side h2{
+    font-family:'Spectral',serif;font-size:clamp(32px,4.2vw,56px);
+    line-height:1.04;letter-spacing:-.015em;font-weight:400;color:var(--paper);
+    margin-top:14px;
+  }
+  .map-side h2 em{font-style:italic;color:var(--terracotta)}
+  .map-side p{margin-top:20px;color:var(--paper-2);font-size:15px;line-height:1.7;font-weight:300;max-width:480px}
+  .map-stans{
+    margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:18px;
+  }
+  .stan{
+    padding:14px 0;border-top:1px solid var(--line-dark);
+    display:flex;justify-content:space-between;gap:10px;align-items:baseline;
+  }
+  .stan .name{font-family:'Spectral',serif;font-size:18px;color:var(--paper);font-weight:400;letter-spacing:-.005em}
+  .stan .num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--terracotta);letter-spacing:.16em}
+
+  .map-svg{width:100%;height:auto;display:block;color:var(--paper)}
+  .map-svg .border{stroke:rgba(245,237,224,.22);stroke-width:1;fill:none}
+  .map-svg .route{stroke:var(--terracotta);stroke-width:1.4;fill:none;stroke-linecap:round}
+  .map-svg .city{fill:var(--paper)}
+  .map-svg .city-label{fill:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+  .map-svg .country-label{fill:var(--saffron);font-family:'Spectral',serif;font-style:italic;font-size:14px;font-weight:500}
+
+  /* ITINERARY — sticky day counter */
+  .itinerary{background:var(--paper)}
+  .iti-grid{
+    display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;
+  }
+  .iti-sticky{position:sticky;top:110px}
+  .iti-sticky .badge{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;
+    color:var(--terracotta);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;
+  }
+  .iti-sticky h3{
+    font-family:'Spectral',serif;font-size:clamp(28px,3.4vw,42px);font-weight:400;letter-spacing:-.015em;
+    line-height:1.05;color:var(--ink);
+  }
+  .iti-sticky h3 em{font-style:italic;color:var(--terracotta)}
+  .iti-sticky .specs{
+    margin-top:24px;display:flex;flex-direction:column;gap:10px;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+  .iti-sticky .spec{
+    display:flex;justify-content:space-between;gap:12px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;
+  }
+  .iti-sticky .spec .k{color:var(--muted);text-transform:uppercase;letter-spacing:.16em;font-size:10px}
+  .iti-sticky .spec .v{color:var(--ink);text-align:right;font-weight:500}
+  .iti-sticky .ctaline{
+    margin-top:24px;display:flex;flex-direction:column;gap:8px;
+  }
+
+  .iti-days{display:flex;flex-direction:column;gap:0}
+  .iti-day{
+    display:grid;grid-template-columns:90px 1fr;gap:24px;
+    padding:24px 0;border-top:1px solid var(--line);
+    will-change:transform;
+  }
+  .iti-day:first-child{border-top:0;padding-top:0}
+  .iti-day .marker{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--terracotta);font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;font-weight:500;
+    position:relative;padding-top:4px;
+  }
+  .iti-day .marker .dnum{
+    font-family:'Spectral',serif;display:block;color:var(--ink);font-size:32px;font-weight:400;
+    letter-spacing:-.01em;line-height:1;margin-bottom:4px;
+  }
+  .iti-day h4{
+    font-family:'Spectral',serif;font-size:21px;font-weight:500;letter-spacing:-.005em;
+    line-height:1.2;color:var(--ink);margin-bottom:6px;
+  }
+  .iti-day h4 em{font-style:italic;color:var(--terracotta)}
+  .iti-day p{font-size:13px;color:var(--ink-2);line-height:1.65;font-weight:300;max-width:540px}
+  .iti-day .stops{
+    margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);
+    letter-spacing:.12em;text-transform:uppercase;
+  }
+  .iti-day .stops .stop{display:inline-flex;align-items:center;gap:6px}
+  .iti-day .stops .stop::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--terracotta)}
+
+  /* LANGUAGES STRIP */
+  .languages-strip{background:var(--paper-2);padding:100px 0}
+  .lang-head{display:grid;grid-template-columns:1fr 2fr;gap:56px;margin-bottom:48px;align-items:end}
+  .lang-head .left{display:flex;flex-direction:column;gap:8px}
+  .lang-head .left::before{content:"";display:block;width:36px;height:1px;background:var(--terracotta);margin-bottom:12px}
+  .lang-head .left .num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--terracotta);letter-spacing:.2em;text-transform:uppercase}
+  .lang-head h2{font-family:'Spectral',serif;font-size:clamp(28px,3.4vw,44px);font-weight:400;letter-spacing:-.015em;line-height:1.05;color:var(--ink)}
+  .lang-head h2 em{font-style:italic;color:var(--terracotta)}
+  .lang-head p{margin-top:16px;color:var(--ink-2);font-size:15px;line-height:1.7;font-weight:300;max-width:480px}
+
+  .lang-row{
+    display:grid;grid-template-columns:repeat(7,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .lang-cell{
+    background:var(--paper);padding:24px 18px;
+    display:flex;flex-direction:column;gap:6px;
+    transition:background .25s ease;
+  }
+  .lang-cell:hover{background:var(--paper-2)}
+  .lang-cell .native{
+    font-family:'Spectral',serif;font-size:24px;font-weight:500;letter-spacing:-.01em;
+    color:var(--ink);line-height:1;
+  }
+  .lang-cell .en{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* VISIT — magnetic CTA */
+  .visit{background:var(--paper)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .visit-info{border-top:1px solid var(--line)}
+  .info-row{
+    display:grid;grid-template-columns:140px 1fr;gap:24px;
+    padding:22px 0;border-bottom:1px solid var(--line);
+    align-items:baseline;
+  }
+  .info-row .lab{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500;
+  }
+  .info-row .val{
+    font-size:14px;color:var(--ink);line-height:1.55;
+  }
+  .info-row a.val{color:var(--terracotta)}
+  .info-row a.val:hover{text-decoration:underline}
+  .info-row .val.large{font-family:'Spectral',serif;font-size:20px;font-weight:500;letter-spacing:-.005em;line-height:1.15;color:var(--ink)}
+
+  .visit-card{
+    background:var(--ink);color:var(--paper);
+    border-radius:4px;padding:48px 40px;
+    display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden;
+  }
+  .visit-card::before{
+    content:"";position:absolute;top:-100px;right:-100px;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle,rgba(193,80,46,.32) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .visit-card .label{margin-bottom:6px;color:var(--saffron);position:relative}
+  .visit-card h3{
+    font-family:'Spectral',serif;font-size:clamp(24px,2.4vw,34px);color:var(--paper);
+    font-weight:400;line-height:1.1;letter-spacing:-.01em;position:relative;
+  }
+  .visit-card h3 em{font-style:italic;color:var(--terra-2)}
+  .visit-card p{color:var(--paper-2);font-size:14px;line-height:1.65;font-weight:300;position:relative}
+  .visit-card .magnetic-wrap{align-self:flex-start;position:relative}
+  .visit-card .qrow{
+    display:flex;gap:32px;padding-top:24px;border-top:1px solid rgba(245,237,224,.18);margin-top:auto;position:relative;
+  }
+  .visit-card .qrow .qb{
+    font-family:'Spectral',serif;font-size:26px;color:var(--terra-2);font-weight:400;line-height:1;letter-spacing:-.01em;
+  }
+  .visit-card .qrow .qbl{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--paper-2);opacity:.7;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+    margin-top:6px;display:block;
+  }
+
+  /* FINAL CTA */
+  .final-cta{
+    background:var(--ink);color:var(--paper);
+    padding:140px 0;text-align:center;position:relative;overflow:hidden;
+    min-height:75vh;display:flex;align-items:center;
+  }
+  .final-cta::before{
+    content:"";position:absolute;top:-300px;left:50%;transform:translateX(-50%);
+    width:900px;height:900px;border-radius:50%;
+    background:radial-gradient(circle,rgba(193,80,46,.18) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .final-cta .container{position:relative;z-index:2}
+  .final-cta .label{color:var(--saffron);margin-bottom:18px;display:inline-block}
+  .final-cta h2{
+    font-family:'Spectral',serif;
+    font-size:clamp(36px,5.4vw,84px);
+    line-height:.98;letter-spacing:-.025em;font-weight:400;
+    margin:0 auto 28px;color:var(--paper);max-width:1000px;
+  }
+  .final-cta h2 em{font-style:italic;color:var(--terracotta)}
+  .final-cta p{
+    color:var(--paper-2);font-size:16px;
+    max-width:540px;margin:0 auto 40px;line-height:1.7;font-weight:300;
+  }
+  .final-cta .hero-cta{justify-content:center;margin-top:0}
+  .final-cta .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .final-cta .btn:hover{background:var(--terracotta);color:var(--paper);border-color:var(--terracotta)}
+  .final-cta .btn-ghost{background:transparent;color:var(--paper);border-color:rgba(245,237,224,.32)}
+  .final-cta .btn-ghost:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+
+  /* WORDMARK */
+  .wordmark-section{background:var(--ink);color:var(--paper);padding:48px 0 0;border-top:1px solid var(--line-dark)}
+  .wordmark{
+    font-family:'Spectral',serif;
+    font-size:clamp(72px,15vw,200px);
+    line-height:.84;letter-spacing:-.035em;font-weight:400;
+    color:var(--paper);
+    text-align:center;margin-top:20px;margin-bottom:-12px;overflow:hidden;
+  }
+  .wordmark em{font-style:italic;color:var(--terracotta)}
+
+  /* FOOTER */
+  footer{background:var(--ink);color:var(--paper);padding:48px 0 30px;border-top:1px solid var(--line-dark)}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+  .foot-col h4{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--paper-2);
+    letter-spacing:.18em;margin-bottom:18px;font-weight:500;text-transform:uppercase;opacity:.75;
+  }
+  .foot-col a, .foot-col p{
+    color:var(--paper-2);opacity:.7;font-size:13px;margin-bottom:8px;display:block;
+    transition:color .2s, opacity .2s;line-height:1.7;font-weight:300;
+  }
+  .foot-col a:hover{color:var(--terracotta);opacity:1}
+  .foot-bottom{
+    border-top:1px solid var(--line-dark);padding-top:24px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
+    color:var(--ink-3);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:1080px){
+    .nav-links{gap:20px}
+    .tour-grid{grid-template-columns:1fr 1fr}
+    .tour-grid .tour-1{grid-column:span 2;grid-row:auto;min-height:auto}
+    .lang-row{grid-template-columns:repeat(4,1fr)}
+  }
+  @media (max-width:960px){
+    .container{padding:0 22px}
+    .hero-bottom{grid-template-columns:1fr;gap:36px}
+    .hero-compass{width:240px;height:240px;right:-40px;opacity:.4}
+    .section-head, .lang-head{grid-template-columns:1fr;gap:18px}
+    .story-grid, .iti-grid{grid-template-columns:1fr;gap:48px}
+    .story-sticky, .iti-sticky{position:static}
+    .map-inner{grid-template-columns:1fr;gap:48px}
+    .visit-grid{grid-template-columns:1fr;gap:40px}
+    .lang-row{grid-template-columns:repeat(3,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+    .nav-links{display:none}
+    .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;background:var(--ink);padding:24px;gap:18px;border-bottom:1px solid var(--line-dark)}
+    .nav.light .nav-links.open{background:var(--paper);border-bottom:1px solid var(--line)}
+    .menu-btn{display:block}
+    section{padding:80px 0}
+    .hero{padding:120px 0 60px}
+    .tour-grid{grid-template-columns:1fr}
+    .tour-grid .tour-1{grid-column:auto}
+    .iti-day{grid-template-columns:1fr;gap:8px}
+    .iti-day .marker{padding-top:0}
+  }
+  @media (max-width:560px){
+    .lang-row{grid-template-columns:repeat(2,1fr)}
+    .info-row{grid-template-columns:1fr;gap:6px}
+    .visit-card{padding:32px 24px}
+    .tour-1{padding:36px 28px}
+    .hero-stats-strip{grid-template-columns:1fr}
+    .hstat{border-right:0;border-bottom:1px solid var(--line-dark);padding:18px 0}
+    .hstat:last-child{border-bottom:0}
+    .hstat:nth-child(n+2){padding-left:0}
+    .coord{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .marquee-track{animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">
+      <svg class="brand-glyph" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="15" cy="15" r="12"/>
+        <path d="M15 3 L15 27 M3 15 L27 15"/>
+        <path d="M15 3 L18 12 L15 15 L12 12 Z" fill="currentColor"/>
+        <path d="M15 27 L12 18 L15 15 L18 18 Z" stroke-width="0.8"/>
+      </svg>
+      <span class="brand-text">Anur Tour<small data-i18n="brand.sub">Tashkent · Since 2008</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#story" data-i18n="nav.story">Story</a>
+      <a href="#tours" data-i18n="nav.tours">Tours</a>
+      <a href="#stans" data-i18n="nav.stans">Five Stans</a>
+      <a href="#itinerary" data-i18n="nav.iti">Itinerary</a>
+      <a href="#visit" data-i18n="nav.visit">Visit</a>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="ru">RU</button>
+        <button type="button" data-lang="uz">UZ</button>
+      </div>
+
+      <a href="mailto:info@anurtour.com" class="nav-cta" data-i18n="nav.cta">Book a Tour</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <span class="coord mono">41.31°N · 69.27°E</span>
+  <span class="coord mono">39.65°N · 66.97°E</span>
+  <span class="coord mono">39.77°N · 64.42°E</span>
+  <span class="coord mono">41.38°N · 60.36°E</span>
+
+  <div class="hero-compass" id="heroCompass" aria-hidden="true">
+    <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.8">
+      <circle cx="100" cy="100" r="92" stroke-width="1.2"/>
+      <circle cx="100" cy="100" r="76"/>
+      <circle cx="100" cy="100" r="50" stroke-dasharray="2 4"/>
+      <circle cx="100" cy="100" r="3" fill="currentColor"/>
+      <!-- compass tick marks -->
+      <g>
+        <line x1="100" y1="8" x2="100" y2="16"/>
+        <line x1="100" y1="184" x2="100" y2="192"/>
+        <line x1="8" y1="100" x2="16" y2="100"/>
+        <line x1="184" y1="100" x2="192" y2="100"/>
+        <line x1="34" y1="34" x2="40" y2="40"/>
+        <line x1="160" y1="34" x2="166" y2="40"/>
+        <line x1="34" y1="166" x2="40" y2="160"/>
+        <line x1="160" y1="166" x2="166" y2="160"/>
+      </g>
+      <text x="100" y="6" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="currentColor" stroke="none" letter-spacing="2">N</text>
+      <text x="100" y="200" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="currentColor" stroke="none" letter-spacing="2">S</text>
+      <text x="6" y="103" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="currentColor" stroke="none" letter-spacing="2">W</text>
+      <text x="194" y="103" text-anchor="middle" font-family="IBM Plex Mono" font-size="9" fill="currentColor" stroke="none" letter-spacing="2">E</text>
+      <!-- needle (rotates with mouse) -->
+      <g class="needle">
+        <path d="M100 28 L107 100 L100 92 L93 100 Z" fill="currentColor" opacity=".9"/>
+        <path d="M100 172 L107 100 L100 108 L93 100 Z" fill="currentColor" opacity=".4"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-eyebrow-row" data-anim="fade">
+      <span class="label" data-i18n="hero.eyebrow">Boutique Silk Road travel · Since 2008</span>
+      <span class="ehd"></span>
+      <span class="corner mono">N° 6 · MMXXVI</span>
+    </div>
+
+    <h1 class="hero-title" data-anim="title" data-i18n-html="hero.title">Seventeen years. <em>Five Stans.</em><br/>Seven languages.</h1>
+
+    <div class="hero-bottom">
+      <div>
+        <p class="hero-lede" data-anim="fade" data-i18n-html="hero.lede">A Tashkent boutique tour operator founded by <em>Mumin</em> in 2008. We design private and small-group journeys through Uzbekistan and the Five Stans — Samarkand, Bukhara, Khiva, the Pamir, the Kyzylkum — led by guides we have worked with for the better part of two decades.</p>
+
+        <div class="hero-cta" data-anim="fade">
+          <a href="mailto:info@anurtour.com" class="btn btn-terra">
+            <span data-i18n="hero.cta1">Plan a Journey</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="badge">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14.5 8.5 L21.5 9 L16 13.5 L17.5 20.5 L12 16.5 L6.5 20.5 L8 13.5 L2.5 9 L9.5 8.5 Z"/></svg>
+            <span data-i18n="hero.badge">Tripadvisor Traveller's Choice 2025</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-stats-strip" data-anim="fade">
+        <div class="hstat">
+          <span class="n" data-counter="17" data-suffix="">17</span>
+          <span class="l" data-i18n="hero.stat1">Years in operation</span>
+        </div>
+        <div class="hstat">
+          <span class="n" data-counter="500" data-suffix="+">500<em>+</em></span>
+          <span class="l" data-i18n="hero.stat2">Tripadvisor reviews</span>
+        </div>
+        <div class="hstat">
+          <span class="n">4.9<em>★</em></span>
+          <span class="l" data-i18n="hero.stat3">Average rating</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE — destination board -->
+<section class="marquee-section" aria-hidden="true">
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marqueeTrack">
+      <span data-i18n-html="marquee.line">Samarkand <em>·</em> Bukhara <em>·</em> Khiva <em>·</em> Tashkent <em>·</em> Khujand <em>·</em> Almaty <em>·</em> Bishkek <em>·</em> Ashgabat <em>·</em></span>
+      <span data-i18n-html="marquee.line">Samarkand <em>·</em> Bukhara <em>·</em> Khiva <em>·</em> Tashkent <em>·</em> Khujand <em>·</em> Almaty <em>·</em> Bishkek <em>·</em> Ashgabat <em>·</em></span>
+    </div>
+  </div>
+</section>
+
+<!-- STORY — Mumin's 17 years -->
+<section class="story" id="story">
+  <div class="container">
+    <div class="section-head" data-anim="fade">
+      <div class="left">
+        <span class="num">— I</span>
+        <span class="label" data-i18n="story.eyebrow">The company</span>
+      </div>
+      <div>
+        <h2 data-i18n-html="story.title">Founded in 2008. <em>Run by the same people, still.</em></h2>
+        <p class="intro" data-i18n="story.intro">Mumin started Anur Tour in Tashkent the year the global financial crisis made tourism a difficult business. Seventeen years later, his coordinators are the same, his guides are the same, and the families that travelled with him in 2010 send their children now.</p>
+      </div>
+    </div>
+
+    <div class="story-grid">
+      <aside class="story-sticky">
+        <div class="story-num" data-counter-big="17" data-suffix-big="+">17<em>+</em></div>
+        <span class="story-num-label" data-i18n="story.numLabel">Years · Tashkent</span>
+        <div class="story-meta">
+          <div class="row"><span class="k" data-i18n="story.k1">Founded</span><span class="v">2008</span></div>
+          <div class="row"><span class="k" data-i18n="story.k2">Reviews</span><span class="v">500+ · Tripadvisor</span></div>
+          <div class="row"><span class="k" data-i18n="story.k3">Rating</span><span class="v">4.9 / 5</span></div>
+          <div class="row"><span class="k" data-i18n="story.k4">Languages</span><span class="v">7 spoken in-house</span></div>
+          <div class="row"><span class="k" data-i18n="story.k5">Reach</span><span class="v">5 Stans · 11 cities</span></div>
+        </div>
+      </aside>
+
+      <div class="story-text">
+        <p data-anim="line" data-i18n-html="story.l1">Anur Tour is the work of <em>Mumin</em>, his coordinator <em>Elina</em>, and a small bench of guides Mumin has known for most of his career.</p>
+        <p data-anim="line" data-i18n="story.l2">We do not run a marketplace. We are not a referral aggregator. We design each journey ourselves, in Tashkent, with a coordinator who answers their own email and a guide whose name you will know before you land.</p>
+        <div class="line"></div>
+        <p data-anim="line" data-i18n-html="story.l3">For seventeen years our work has been to take a serious traveller — usually arriving with a few weeks, a paperback of <span class="q">Bruce Chatwin or Robert Byron,</span> and a list of cities — and to lay out a journey that respects all three.</p>
+        <p data-anim="line" data-i18n="story.l4">We work in seven languages because our travellers do: German, English, Spanish, French, Italian, Russian, Japanese. Eighty percent of our guests come from Europe; the rest from Japan, India, North America. We have brought groups from the Royal Geographical Society and families on their first holiday outside the EU.</p>
+        <p data-anim="line" data-i18n="story.l5">The work is the same in both cases: a long phone call with the coordinator before the trip, a guide waiting at the airport with a sign and a usable English, hotels chosen to be quiet not flashy, restaurants chosen by Mumin not by TripAdvisor.</p>
+        <div class="line"></div>
+        <p data-anim="line" data-i18n-html="story.l6">If we do our job, you forget you booked a tour at all — and remember instead a country, <em>and the people who showed it to you.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOURS — bento grid -->
+<section class="tours" id="tours">
+  <div class="container">
+    <div class="section-head" data-anim="fade">
+      <div class="left">
+        <span class="num">— II</span>
+        <span class="label" data-i18n="tours.eyebrow">Catalogue</span>
+      </div>
+      <div>
+        <h2 data-i18n-html="tours.title">Five families <em>of journey.</em></h2>
+        <p class="intro" data-i18n="tours.intro">From a single afternoon in old Tashkent to a four-week traverse of all five Stans. Each family is a starting frame; every itinerary is rewritten for the traveller.</p>
+      </div>
+    </div>
+
+    <div class="tour-grid">
+      <article class="tour tour-1" data-tilt>
+        <div>
+          <span class="num">— Family No. I · flagship</span>
+          <div class="meta-row">
+            <span data-i18n="t1.duration">12 days</span>
+            <span data-i18n="t1.group">Private · 1–8 guests</span>
+            <span data-i18n="t1.season">All seasons</span>
+          </div>
+          <h3 data-i18n-html="t1.name">Classic Silk Road, <em>twelve days.</em></h3>
+          <p class="lede" data-i18n="t1.lede">The flagship circuit: Tashkent, Khiva, Bukhara, Samarkand, with side-trips to the Aral basin and the Nuratau range. Co-designed by Mumin in 2010, refined every season since.</p>
+        </div>
+        <ul class="tour-stops">
+          <li data-i18n="t1.s1">Tashkent · medina, museums, the Chorsu bazaar</li>
+          <li data-i18n="t1.s2">Khiva · two nights in the Itchan Kala walls</li>
+          <li data-i18n="t1.s3">Bukhara · three nights · Mumin's restaurant list</li>
+          <li data-i18n="t1.s4">Samarkand · the Registan at three different hours</li>
+          <li data-i18n="t1.s5">Nuratau · a homestay in a mountain village</li>
+        </ul>
+        <div class="tour-foot">
+          <span class="price" data-i18n="t1.price">From €3,200 / guest</span>
+          <a href="mailto:info@anurtour.com">
+            <span data-i18n="tours.book">Plan this journey</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="tour tour-2" data-tilt>
+        <span class="num">— Family No. II</span>
+        <div class="meta-row">
+          <span data-i18n="t2.duration">3–5 days</span>
+          <span data-i18n="t2.group">Private</span>
+        </div>
+        <h3 data-i18n-html="t2.name"><em>Short</em> circuits</h3>
+        <p class="lede" data-i18n="t2.lede">The classics in compressed form. For travellers passing through on business or with a long-weekend window. Hand-picked highlights, no rushing.</p>
+        <div class="tour-foot">
+          <span class="price" data-i18n="t2.price">From €780 / guest</span>
+          <a href="mailto:info@anurtour.com">
+            <span data-i18n="tours.book">Plan</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="tour tour-3" data-tilt>
+        <span class="num">— Family No. III</span>
+        <div class="meta-row">
+          <span data-i18n="t3.duration">1 day</span>
+          <span data-i18n="t3.group">Walking · car</span>
+        </div>
+        <h3 data-i18n="t3.name">City-day Tashkent</h3>
+        <p class="lede" data-i18n="t3.lede">A full day of old and new Tashkent — Khast-Imam, Chorsu, the metro, the Soviet modernist quarter, ending at a teahouse Mumin's grandfather frequented.</p>
+        <div class="tour-foot">
+          <span class="price" data-i18n="t3.price">From €180 / guest</span>
+          <a href="mailto:info@anurtour.com">
+            <span data-i18n="tours.book">Plan</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="tour tour-4" data-tilt>
+        <span class="num">— Family No. IV</span>
+        <div class="meta-row">
+          <span data-i18n="t4.duration">14–21 days</span>
+          <span data-i18n="t4.group">Private</span>
+        </div>
+        <h3 data-i18n-html="t4.name"><em>Five-Stan</em> traverse</h3>
+        <p class="lede" data-i18n="t4.lede">Uzbekistan, Kazakhstan, Kyrgyzstan, Turkmenistan, Tajikistan — combined in a single overland journey. Visa logistics handled by our office in advance.</p>
+        <div class="tour-foot">
+          <span class="price" data-i18n="t4.price">From €5,400 / guest</span>
+          <a href="mailto:info@anurtour.com">
+            <span data-i18n="tours.book">Plan</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="tour tour-5" data-tilt>
+        <span class="num">— Family No. V</span>
+        <div class="meta-row">
+          <span data-i18n="t5.duration">7–10 days</span>
+          <span data-i18n="t5.group">Themed</span>
+        </div>
+        <h3 data-i18n="t5.name">Themed journeys</h3>
+        <p class="lede" data-i18n="t5.lede">Gastronomy, textile and ceramics, Sufi architecture, Soviet modernism. Built with specialist guides; for travellers with a research interest.</p>
+        <div class="tour-foot">
+          <span class="price" data-i18n="t5.price">From €2,100 / guest</span>
+          <a href="mailto:info@anurtour.com">
+            <span data-i18n="tours.book">Plan</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MAP — Five Stans -->
+<section class="map-section" id="stans">
+  <div class="container map-inner">
+    <div class="map-side" data-anim="fade">
+      <span class="label" data-i18n="map.eyebrow">— Five Stans · one office —</span>
+      <h2 data-i18n-html="map.title">Five borders. <em>One coordinator.</em></h2>
+      <p data-i18n="map.body">Anur Tour holds operating relationships in Uzbekistan, Kazakhstan, Kyrgyzstan, Turkmenistan and Tajikistan — five offices' worth of logistics under a single Tashkent coordinator. Visa letters, border crossings, internal flights and transfers handled in advance.</p>
+      <div class="map-stans">
+        <div class="stan"><span class="name">Uzbekistan</span><span class="num mono">UZ · 11 cities</span></div>
+        <div class="stan"><span class="name">Kazakhstan</span><span class="num mono">KZ · 4 cities</span></div>
+        <div class="stan"><span class="name">Kyrgyzstan</span><span class="num mono">KG · 3 cities</span></div>
+        <div class="stan"><span class="name">Turkmenistan</span><span class="num mono">TM · 3 cities</span></div>
+        <div class="stan"><span class="name">Tajikistan</span><span class="num mono">TJ · 3 cities</span></div>
+      </div>
+    </div>
+
+    <div data-anim="fade">
+      <svg class="map-svg" id="mapSvg" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <!-- Stylised Five Stans territory shapes (abstract, not geographically literal) -->
+        <g class="border">
+          <!-- Kazakhstan (north) -->
+          <path d="M40 80 L240 60 L460 70 L660 90 L760 110 L740 200 L600 220 L420 210 L260 220 L100 210 L40 180 Z"/>
+          <!-- Uzbekistan -->
+          <path d="M120 220 L380 215 L520 230 L500 320 L380 340 L240 330 L140 300 Z"/>
+          <!-- Turkmenistan -->
+          <path d="M40 240 L140 230 L240 260 L260 360 L120 380 L40 340 Z"/>
+          <!-- Kyrgyzstan -->
+          <path d="M540 230 L700 230 L740 270 L660 290 L520 280 Z"/>
+          <!-- Tajikistan -->
+          <path d="M400 340 L540 330 L580 380 L500 420 L380 410 L380 370 Z"/>
+        </g>
+        <!-- Trail / Silk Road route -->
+        <path class="route" id="route" d="M300 360 Q260 320 220 280 Q300 250 360 270 Q420 290 480 270 Q560 250 620 270 Q680 240 720 200" stroke-dasharray="4 6"/>
+        <!-- Cities -->
+        <g>
+          <circle class="city" cx="300" cy="370" r="3.5"/>
+          <text class="city-label" x="300" y="394" text-anchor="middle">ASHGABAT</text>
+
+          <circle class="city" cx="220" cy="280" r="3.5"/>
+          <text class="city-label" x="220" y="270" text-anchor="middle">KHIVA</text>
+
+          <circle class="city" cx="320" cy="285" r="3.5"/>
+          <text class="city-label" x="320" y="305" text-anchor="middle">BUKHARA</text>
+
+          <circle class="city" cx="430" cy="280" r="3.5"/>
+          <text class="city-label" x="430" y="305" text-anchor="middle">SAMARKAND</text>
+
+          <circle class="city" cx="500" cy="270" r="4.5" fill="#c1502e"/>
+          <text class="city-label" x="500" y="258" text-anchor="middle" style="fill:#e2a04a">TASHKENT</text>
+
+          <circle class="city" cx="560" cy="265" r="3.5"/>
+          <text class="city-label" x="560" y="248" text-anchor="middle">KHUJAND</text>
+
+          <circle class="city" cx="630" cy="260" r="3.5"/>
+          <text class="city-label" x="630" y="278" text-anchor="middle">BISHKEK</text>
+
+          <circle class="city" cx="720" cy="200" r="3.5"/>
+          <text class="city-label" x="720" y="220" text-anchor="middle">ALMATY</text>
+        </g>
+        <!-- Country labels -->
+        <text class="country-label" x="380" y="135" text-anchor="middle" letter-spacing="3">Kazakhstan</text>
+        <text class="country-label" x="320" y="262" text-anchor="middle" letter-spacing="2">Uzbekistan</text>
+        <text class="country-label" x="140" y="320" text-anchor="middle" letter-spacing="2">Turkmenistan</text>
+        <text class="country-label" x="640" y="252" text-anchor="middle" letter-spacing="2">Kyrgyzstan</text>
+        <text class="country-label" x="480" y="395" text-anchor="middle" letter-spacing="2">Tajikistan</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ITINERARY — sticky sample -->
+<section class="itinerary" id="itinerary">
+  <div class="container">
+    <div class="section-head" data-anim="fade">
+      <div class="left">
+        <span class="num">— III</span>
+        <span class="label" data-i18n="iti.eyebrow">Sample itinerary · Family I</span>
+      </div>
+      <div>
+        <h2 data-i18n-html="iti.title">Twelve days, <em>day by day.</em></h2>
+        <p class="intro" data-i18n="iti.intro">A real sample from our flagship Classic Silk Road circuit. Distances, hotel categories and morning starts published openly — every line is editable for your trip.</p>
+      </div>
+    </div>
+
+    <div class="iti-grid">
+      <aside class="iti-sticky">
+        <span class="badge" data-i18n="iti.badge">— Sample · 12-day flagship —</span>
+        <h3 data-i18n-html="iti.h">Classic Silk Road, <em>private.</em></h3>
+        <div class="specs">
+          <div class="spec"><span class="k" data-i18n="iti.s1k">Duration</span><span class="v" data-i18n="iti.s1v">12 days · 11 nights</span></div>
+          <div class="spec"><span class="k" data-i18n="iti.s2k">Group size</span><span class="v" data-i18n="iti.s2v">1–8 private</span></div>
+          <div class="spec"><span class="k" data-i18n="iti.s3k">Distance</span><span class="v">~ 2 100 km</span></div>
+          <div class="spec"><span class="k" data-i18n="iti.s4k">Hotels</span><span class="v" data-i18n="iti.s4v">4★ · boutique</span></div>
+          <div class="spec"><span class="k" data-i18n="iti.s5k">Guide languages</span><span class="v">EN · DE · IT · FR · ES · RU · JP</span></div>
+          <div class="spec"><span class="k" data-i18n="iti.s6k">Starts from</span><span class="v">€3,200 / guest</span></div>
+        </div>
+        <div class="ctaline">
+          <a class="btn btn-ink-on-cream" href="mailto:info@anurtour.com">
+            <span data-i18n="iti.cta1">Customise this trip</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </aside>
+
+      <div class="iti-days">
+        <div class="iti-day">
+          <div class="marker"><span class="dnum">01</span><span data-i18n="iti.d1.t">Mon · Arrival</span></div>
+          <div>
+            <h4 data-i18n-html="iti.d1.h">Tashkent · <em>arrive, settle, sleep.</em></h4>
+            <p data-i18n="iti.d1.p">Airport pickup by name. A short transfer to a quiet hotel in the embassy quarter. Optional evening walk in old Tashkent with the city guide; otherwise, a long sleep.</p>
+            <div class="stops"><span class="stop">Airport TAS</span><span class="stop">Hotel · 4★</span><span class="stop">no mileage</span></div>
+          </div>
+        </div>
+        <div class="iti-day">
+          <div class="marker"><span class="dnum">02</span><span data-i18n="iti.d2.t">Tue · Tashkent</span></div>
+          <div>
+            <h4 data-i18n-html="iti.d2.h">Old town, <em>then the metro.</em></h4>
+            <p data-i18n="iti.d2.p">Khast-Imam, Chorsu bazaar at the right hour, lunch at a teahouse Mumin chooses, an afternoon descent through the Soviet modernist metro stations.</p>
+            <div class="stops"><span class="stop">Walking · car</span><span class="stop">Khast-Imam</span><span class="stop">Chorsu</span><span class="stop">14 km</span></div>
+          </div>
+        </div>
+        <div class="iti-day">
+          <div class="marker"><span class="dnum">03</span><span data-i18n="iti.d3.t">Wed · Tashkent → Khiva</span></div>
+          <div>
+            <h4 data-i18n-html="iti.d3.h">Westward, <em>by morning flight.</em></h4>
+            <p data-i18n="iti.d3.p">A short flight to Urgench at dawn; transfer to Khiva and a first walk inside the Itchan Kala walls before the day's heat. Evening on a roof terrace inside the citadel.</p>
+            <div class="stops"><span class="stop">Flight 90 min</span><span class="stop">Itchan Kala</span><span class="stop">35 km transfer</span></div>
+          </div>
+        </div>
+        <div class="iti-day">
+          <div class="marker"><span class="dnum">04</span><span data-i18n="iti.d4.t">Thu · Khiva</span></div>
+          <div>
+            <h4 data-i18n-html="iti.d4.h">Inside the walls, <em>at three light hours.</em></h4>
+            <p data-i18n="iti.d4.p">Morning, midday and evening visits to the same monuments — the Djuma Mosque, the Kuhna Ark, the Kalta Minor — to see them at three different lights. A textile workshop in the afternoon.</p>
+            <div class="stops"><span class="stop">Walking only</span><span class="stop">Workshop</span><span class="stop">no mileage</span></div>
+          </div>
+        </div>
+        <div class="iti-day">
+          <div class="marker"><span class="dnum">05</span><span data-i18n="iti.d5.t">Fri · Khiva → Bukhara</span></div>
+          <div>
+            <h4 data-i18n-html="iti.d5.h">Through the <em>Kyzylkum.</em></h4>
+            <p data-i18n="iti.d5.p">A long, beautiful drive across the red desert with two stops at caravanserai ruins. A picnic lunch from a basket prepared by Mumin's coordinator in Tashkent the previous evening.</p>
+            <div class="stops"><span class="stop">Drive · 7h</span><span class="stop">450 km</span><span class="stop">Caravanserai</span></div>
+          </div>
+        </div>
+        <div class="iti-day">
+          <div class="marker"><span class="dnum">06</span><span data-i18n="iti.d6.t">Sat · Bukhara</span></div>
+          <div>
+            <h4 data-i18n-html="iti.d6.h">The Po-i-Kalyan, <em>and a long lunch.</em></h4>
+            <p data-i18n="iti.d6.p">Po-i-Kalyan, the Mir-i-Arab madrasa from outside, the Lyabi-Hauz at midday, dinner in a restaurant Mumin has used for ten years where the manager keeps a table for our guests.</p>
+            <div class="stops"><span class="stop">Walking</span><span class="stop">Po-i-Kalyan</span><span class="stop">Lyabi-Hauz</span></div>
+          </div>
+        </div>
+        <div class="iti-day">
+          <div class="marker"><span class="dnum">07</span><span data-i18n="iti.d7.t">Sun · Bukhara</span></div>
+          <div>
+            <h4 data-i18n-html="iti.d7.h">Sitorai Mokhi-Khosa, <em>and the Jewish quarter.</em></h4>
+            <p data-i18n="iti.d7.p">Morning at the Emir's summer palace; afternoon walking the quiet streets of the Jewish quarter, with a stop at the still-active synagogue. Optional ceramics workshop late afternoon.</p>
+            <div class="stops"><span class="stop">Car · walking</span><span class="stop">Workshop</span><span class="stop">12 km</span></div>
+          </div>
+        </div>
+        <div class="iti-day">
+          <div class="marker"><span class="dnum">08</span><span data-i18n="iti.d8.t">Mon · Bukhara → Samarkand</span></div>
+          <div>
+            <h4 data-i18n-html="iti.d8.h"><em>By high-speed</em> rail.</h4>
+            <p data-i18n="iti.d8.p">Coordinator transfers you to the station; two hours on the high-speed train; first afternoon in Samarkand at the Gur-Emir mausoleum at the warm hour before sunset.</p>
+            <div class="stops"><span class="stop">Train · 2h</span><span class="stop">270 km</span><span class="stop">Gur-Emir</span></div>
+          </div>
+        </div>
+        <div class="iti-day">
+          <div class="marker"><span class="dnum">09</span><span data-i18n="iti.d9.t">Tue · Samarkand</span></div>
+          <div>
+            <h4 data-i18n-html="iti.d9.h">The Registan, <em>at three hours.</em></h4>
+            <p data-i18n="iti.d9.p">A return to the same idea: see the most famous square on the Silk Road at first light, at midday, and at sunset. Shah-i-Zinda in the late morning between two visits.</p>
+            <div class="stops"><span class="stop">Walking</span><span class="stop">Registan</span><span class="stop">Shah-i-Zinda</span></div>
+          </div>
+        </div>
+        <div class="iti-day">
+          <div class="marker"><span class="dnum">10</span><span data-i18n="iti.d10.t">Wed · Samarkand → Nuratau</span></div>
+          <div>
+            <h4 data-i18n-html="iti.d10.h">Up into <em>the mountains.</em></h4>
+            <p data-i18n="iti.d10.p">A drive into the Nuratau range; a homestay night in a village we have used for twelve years; a dinner cooked by the host's wife; stars without a single building lit.</p>
+            <div class="stops"><span class="stop">Drive · 4h</span><span class="stop">Homestay</span><span class="stop">220 km</span></div>
+          </div>
+        </div>
+        <div class="iti-day">
+          <div class="marker"><span class="dnum">11</span><span data-i18n="iti.d11.t">Thu · Nuratau → Tashkent</span></div>
+          <div>
+            <h4 data-i18n-html="iti.d11.h">Down to <em>Tashkent.</em></h4>
+            <p data-i18n="iti.d11.p">A morning walk in the village, breakfast with the host, a long drive back to Tashkent. Evening for personal shopping or a final dinner Mumin selects.</p>
+            <div class="stops"><span class="stop">Drive · 6h</span><span class="stop">320 km</span></div>
+          </div>
+        </div>
+        <div class="iti-day">
+          <div class="marker"><span class="dnum">12</span><span data-i18n="iti.d12.t">Fri · Departure</span></div>
+          <div>
+            <h4 data-i18n-html="iti.d12.h">Airport, <em>by name.</em></h4>
+            <p data-i18n="iti.d12.p">A relaxed morning. Transfer to Tashkent airport at your hour. The same coordinator who answered your first email signs off the trip.</p>
+            <div class="stops"><span class="stop">Transfer</span><span class="stop">15 km</span><span class="stop">Departure</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="languages-strip" id="languages">
+  <div class="container">
+    <div class="lang-head" data-anim="fade">
+      <div class="left">
+        <span class="num">— IV</span>
+        <span class="label" data-i18n="lang.eyebrow">Spoken in-house</span>
+      </div>
+      <div>
+        <h2 data-i18n-html="lang.title">Seven languages, <em>under one roof.</em></h2>
+        <p data-i18n="lang.intro">Every long Anur Tour journey is run by a guide and coordinator who speak the traveller's first language. No agency calls, no translation chain.</p>
+      </div>
+    </div>
+
+    <div class="lang-row">
+      <div class="lang-cell"><span class="native">Deutsch</span><span class="en mono">DE · German</span></div>
+      <div class="lang-cell"><span class="native">English</span><span class="en mono">EN · English</span></div>
+      <div class="lang-cell"><span class="native">Español</span><span class="en mono">ES · Spanish</span></div>
+      <div class="lang-cell"><span class="native">Français</span><span class="en mono">FR · French</span></div>
+      <div class="lang-cell"><span class="native">Italiano</span><span class="en mono">IT · Italian</span></div>
+      <div class="lang-cell"><span class="native">Русский</span><span class="en mono">RU · Russian</span></div>
+      <div class="lang-cell"><span class="native">日本語</span><span class="en mono">JP · Japanese</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="container">
+    <div class="section-head" data-anim="fade">
+      <div class="left">
+        <span class="num">— V</span>
+        <span class="label" data-i18n="visit.eyebrow">The office</span>
+      </div>
+      <div>
+        <h2 data-i18n-html="visit.title">Tashkent. <em>Open by appointment.</em></h2>
+      </div>
+    </div>
+
+    <div class="visit-grid">
+      <div class="visit-info" data-anim="fade">
+        <div class="info-row">
+          <div class="lab" data-i18n="visit.hoursLabel">Office hours</div>
+          <div class="val" data-i18n-html="visit.hoursVal">Mon–Fri · 09:00 – 19:00<br/>Sat · 10:00 – 16:00</div>
+        </div>
+        <div class="info-row">
+          <div class="lab" data-i18n="visit.phoneLabel">Office</div>
+          <a class="val large" href="tel:+998901302260">+998 90 130 22 60</a>
+        </div>
+        <div class="info-row">
+          <div class="lab" data-i18n="visit.waLabel">WhatsApp</div>
+          <a class="val" href="https://wa.me/998901879996">+998 90 187 99 96</a>
+        </div>
+        <div class="info-row">
+          <div class="lab" data-i18n="visit.emailLabel">Email</div>
+          <a class="val" href="mailto:info@anurtour.com">info@anurtour.com</a>
+        </div>
+        <div class="info-row">
+          <div class="lab" data-i18n="visit.instaLabel">Instagram</div>
+          <a class="val" href="https://www.instagram.com/tourstouzbekistan/" target="_blank" rel="noopener">@tourstouzbekistan</a>
+        </div>
+        <div class="info-row">
+          <div class="lab" data-i18n="visit.addrLabel">Address</div>
+          <div class="val" data-i18n-html="visit.addr">Center 5 · Kiyot 82/30<br/>Tashkent · Uzbekistan</div>
+        </div>
+        <div class="info-row">
+          <div class="lab" data-i18n="visit.servicesLabel">Services</div>
+          <div class="val" data-i18n="visit.services">Visa letters · internal flights · transfers · interpreters · custom routes · MICE</div>
+        </div>
+      </div>
+
+      <article class="visit-card" data-anim="fade">
+        <span class="label" data-i18n="visit.cardLabel">— Plan with us —</span>
+        <h3 data-i18n-html="visit.cardTitle">A long phone call <em>before any contract.</em></h3>
+        <p data-i18n="visit.cardBody">Every Anur journey begins with a thirty-minute call with our coordinator. We ask what you read, what you've eaten, what time of day you walk best. Then we draft. No deposit at this stage.</p>
+        <div class="magnetic-wrap">
+          <a class="btn btn-terra" href="mailto:info@anurtour.com" id="magneticBtn">
+            <span data-i18n="visit.cardCta">Email Mumin and Elina</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="qrow">
+          <div>
+            <div class="qb">17</div>
+            <div class="qbl" data-i18n="visit.qb1">Years operating</div>
+          </div>
+          <div>
+            <div class="qb">7</div>
+            <div class="qbl" data-i18n="visit.qb2">Languages</div>
+          </div>
+          <div>
+            <div class="qb">500<span style="font-size:14px;color:var(--paper-2);opacity:.7"> +</span></div>
+            <div class="qbl" data-i18n="visit.qb3">Reviews · 4.9★</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <span class="label" data-i18n="final.eyebrow">— Plan a journey —</span>
+    <h2 data-i18n-html="final.title">A country, <em>and the people who showed it to you.</em></h2>
+    <p data-i18n="final.p">Write to Mumin and Elina with two paragraphs about who you are and what you want to see. We answer within twenty-four hours. Your guide's name in the second email.</p>
+    <div class="hero-cta">
+      <a href="mailto:info@anurtour.com" class="btn">
+        <span data-i18n="final.cta1">info@anurtour.com</span>
+      </a>
+      <a href="tel:+998901302260" class="btn btn-ghost">
+        <span data-i18n="final.cta2">+998 90 130 22 60</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WORDMARK -->
+<section class="wordmark-section">
+  <div class="container">
+    <div class="wordmark">Anur <em>Tour</em></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4 data-i18n="footer.aboutTitle">— Anur Tour</h4>
+        <p data-i18n="footer.about">A Tashkent boutique tour operator since 2008. Private and small-group journeys through Uzbekistan and the Five Stans, in seven languages.</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="footer.visitTitle">— Address</h4>
+        <p data-i18n="footer.addr1">Center 5 · Kiyot 82/30</p>
+        <p data-i18n="footer.addr2">Tashkent</p>
+        <p data-i18n="footer.addr3">Uzbekistan</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="footer.hoursTitle">— Hours</h4>
+        <p data-i18n="footer.h1">Mon–Fri · 09:00 – 19:00</p>
+        <p data-i18n="footer.h2">Sat · 10:00 – 16:00</p>
+        <p data-i18n="footer.h3">Sun · closed</p>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="footer.contactTitle">— Contact</h4>
+        <a href="tel:+998901302260">+998 90 130 22 60</a>
+        <a href="https://wa.me/998901879996">WhatsApp</a>
+        <a href="mailto:info@anurtour.com">info@anurtour.com</a>
+        <a href="https://www.instagram.com/tourstouzbekistan/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© <span id="yr"></span> · Anur Tour · Tashkent · Since 2008</div>
+      <div data-i18n="footer.note">Tripadvisor Traveller's Choice 2025 · 4.9 / 5 · 500+ reviews</div>
+    </div>
+  </div>
+</footer>
+
+<!-- I18N -->
+<script>
+const I18N = {
+  en: {
+    "brand.sub":"Tashkent · Since 2008",
+    "nav.story":"Story","nav.tours":"Tours","nav.stans":"Five Stans","nav.iti":"Itinerary","nav.visit":"Visit","nav.cta":"Book a Tour",
+
+    "hero.eyebrow":"Boutique Silk Road travel · Since 2008",
+    "hero.title":"Seventeen years. <em>Five Stans.</em><br/>Seven languages.",
+    "hero.lede":"A Tashkent boutique tour operator founded by <em>Mumin</em> in 2008. We design private and small-group journeys through Uzbekistan and the Five Stans — Samarkand, Bukhara, Khiva, the Pamir, the Kyzylkum — led by guides we have worked with for the better part of two decades.",
+    "hero.cta1":"Plan a Journey","hero.badge":"Tripadvisor Traveller's Choice 2025",
+    "hero.stat1":"Years in operation","hero.stat2":"Tripadvisor reviews","hero.stat3":"Average rating",
+
+    "marquee.line":"Samarkand <em>·</em> Bukhara <em>·</em> Khiva <em>·</em> Tashkent <em>·</em> Khujand <em>·</em> Almaty <em>·</em> Bishkek <em>·</em> Ashgabat <em>·</em>",
+
+    "story.eyebrow":"The company",
+    "story.title":"Founded in 2008. <em>Run by the same people, still.</em>",
+    "story.intro":"Mumin started Anur Tour in Tashkent the year the global financial crisis made tourism a difficult business. Seventeen years later, his coordinators are the same, his guides are the same, and the families that travelled with him in 2010 send their children now.",
+    "story.numLabel":"Years · Tashkent",
+    "story.k1":"Founded","story.k2":"Reviews","story.k3":"Rating","story.k4":"Languages","story.k5":"Reach",
+    "story.l1":"Anur Tour is the work of <em>Mumin</em>, his coordinator <em>Elina</em>, and a small bench of guides Mumin has known for most of his career.",
+    "story.l2":"We do not run a marketplace. We are not a referral aggregator. We design each journey ourselves, in Tashkent, with a coordinator who answers their own email and a guide whose name you will know before you land.",
+    "story.l3":"For seventeen years our work has been to take a serious traveller — usually arriving with a few weeks, a paperback of <span class=\"q\">Bruce Chatwin or Robert Byron,</span> and a list of cities — and to lay out a journey that respects all three.",
+    "story.l4":"We work in seven languages because our travellers do: German, English, Spanish, French, Italian, Russian, Japanese. Eighty percent of our guests come from Europe; the rest from Japan, India, North America. We have brought groups from the Royal Geographical Society and families on their first holiday outside the EU.",
+    "story.l5":"The work is the same in both cases: a long phone call with the coordinator before the trip, a guide waiting at the airport with a sign and a usable English, hotels chosen to be quiet not flashy, restaurants chosen by Mumin not by TripAdvisor.",
+    "story.l6":"If we do our job, you forget you booked a tour at all — and remember instead a country, <em>and the people who showed it to you.</em>",
+
+    "tours.eyebrow":"Catalogue",
+    "tours.title":"Five families <em>of journey.</em>",
+    "tours.intro":"From a single afternoon in old Tashkent to a four-week traverse of all five Stans. Each family is a starting frame; every itinerary is rewritten for the traveller.",
+    "tours.book":"Plan this journey",
+    "t1.duration":"12 days","t1.group":"Private · 1–8 guests","t1.season":"All seasons","t1.name":"Classic Silk Road, <em>twelve days.</em>","t1.lede":"The flagship circuit: Tashkent, Khiva, Bukhara, Samarkand, with side-trips to the Aral basin and the Nuratau range. Co-designed by Mumin in 2010, refined every season since.","t1.s1":"Tashkent · medina, museums, the Chorsu bazaar","t1.s2":"Khiva · two nights in the Itchan Kala walls","t1.s3":"Bukhara · three nights · Mumin's restaurant list","t1.s4":"Samarkand · the Registan at three different hours","t1.s5":"Nuratau · a homestay in a mountain village","t1.price":"From €3,200 / guest",
+    "t2.duration":"3–5 days","t2.group":"Private","t2.name":"<em>Short</em> circuits","t2.lede":"The classics in compressed form. For travellers passing through on business or with a long-weekend window. Hand-picked highlights, no rushing.","t2.price":"From €780 / guest",
+    "t3.duration":"1 day","t3.group":"Walking · car","t3.name":"City-day Tashkent","t3.lede":"A full day of old and new Tashkent — Khast-Imam, Chorsu, the metro, the Soviet modernist quarter, ending at a teahouse Mumin's grandfather frequented.","t3.price":"From €180 / guest",
+    "t4.duration":"14–21 days","t4.group":"Private","t4.name":"<em>Five-Stan</em> traverse","t4.lede":"Uzbekistan, Kazakhstan, Kyrgyzstan, Turkmenistan, Tajikistan — combined in a single overland journey. Visa logistics handled by our office in advance.","t4.price":"From €5,400 / guest",
+    "t5.duration":"7–10 days","t5.group":"Themed","t5.name":"Themed journeys","t5.lede":"Gastronomy, textile and ceramics, Sufi architecture, Soviet modernism. Built with specialist guides; for travellers with a research interest.","t5.price":"From €2,100 / guest",
+
+    "map.eyebrow":"— Five Stans · one office —",
+    "map.title":"Five borders. <em>One coordinator.</em>",
+    "map.body":"Anur Tour holds operating relationships in Uzbekistan, Kazakhstan, Kyrgyzstan, Turkmenistan and Tajikistan — five offices' worth of logistics under a single Tashkent coordinator. Visa letters, border crossings, internal flights and transfers handled in advance.",
+
+    "iti.eyebrow":"Sample itinerary · Family I",
+    "iti.title":"Twelve days, <em>day by day.</em>",
+    "iti.intro":"A real sample from our flagship Classic Silk Road circuit. Distances, hotel categories and morning starts published openly — every line is editable for your trip.",
+    "iti.badge":"— Sample · 12-day flagship —",
+    "iti.h":"Classic Silk Road, <em>private.</em>",
+    "iti.s1k":"Duration","iti.s1v":"12 days · 11 nights","iti.s2k":"Group size","iti.s2v":"1–8 private","iti.s3k":"Distance","iti.s4k":"Hotels","iti.s4v":"4★ · boutique","iti.s5k":"Guide languages","iti.s6k":"Starts from",
+    "iti.cta1":"Customise this trip",
+    "iti.d1.t":"Mon · Arrival","iti.d1.h":"Tashkent · <em>arrive, settle, sleep.</em>","iti.d1.p":"Airport pickup by name. A short transfer to a quiet hotel in the embassy quarter. Optional evening walk in old Tashkent with the city guide; otherwise, a long sleep.",
+    "iti.d2.t":"Tue · Tashkent","iti.d2.h":"Old town, <em>then the metro.</em>","iti.d2.p":"Khast-Imam, Chorsu bazaar at the right hour, lunch at a teahouse Mumin chooses, an afternoon descent through the Soviet modernist metro stations.",
+    "iti.d3.t":"Wed · Tashkent → Khiva","iti.d3.h":"Westward, <em>by morning flight.</em>","iti.d3.p":"A short flight to Urgench at dawn; transfer to Khiva and a first walk inside the Itchan Kala walls before the day's heat. Evening on a roof terrace inside the citadel.",
+    "iti.d4.t":"Thu · Khiva","iti.d4.h":"Inside the walls, <em>at three light hours.</em>","iti.d4.p":"Morning, midday and evening visits to the same monuments — the Djuma Mosque, the Kuhna Ark, the Kalta Minor — to see them at three different lights. A textile workshop in the afternoon.",
+    "iti.d5.t":"Fri · Khiva → Bukhara","iti.d5.h":"Through the <em>Kyzylkum.</em>","iti.d5.p":"A long, beautiful drive across the red desert with two stops at caravanserai ruins. A picnic lunch from a basket prepared by Mumin's coordinator in Tashkent the previous evening.",
+    "iti.d6.t":"Sat · Bukhara","iti.d6.h":"The Po-i-Kalyan, <em>and a long lunch.</em>","iti.d6.p":"Po-i-Kalyan, the Mir-i-Arab madrasa from outside, the Lyabi-Hauz at midday, dinner in a restaurant Mumin has used for ten years where the manager keeps a table for our guests.",
+    "iti.d7.t":"Sun · Bukhara","iti.d7.h":"Sitorai Mokhi-Khosa, <em>and the Jewish quarter.</em>","iti.d7.p":"Morning at the Emir's summer palace; afternoon walking the quiet streets of the Jewish quarter, with a stop at the still-active synagogue. Optional ceramics workshop late afternoon.",
+    "iti.d8.t":"Mon · Bukhara → Samarkand","iti.d8.h":"<em>By high-speed</em> rail.","iti.d8.p":"Coordinator transfers you to the station; two hours on the high-speed train; first afternoon in Samarkand at the Gur-Emir mausoleum at the warm hour before sunset.",
+    "iti.d9.t":"Tue · Samarkand","iti.d9.h":"The Registan, <em>at three hours.</em>","iti.d9.p":"A return to the same idea: see the most famous square on the Silk Road at first light, at midday, and at sunset. Shah-i-Zinda in the late morning between two visits.",
+    "iti.d10.t":"Wed · Samarkand → Nuratau","iti.d10.h":"Up into <em>the mountains.</em>","iti.d10.p":"A drive into the Nuratau range; a homestay night in a village we have used for twelve years; a dinner cooked by the host's wife; stars without a single building lit.",
+    "iti.d11.t":"Thu · Nuratau → Tashkent","iti.d11.h":"Down to <em>Tashkent.</em>","iti.d11.p":"A morning walk in the village, breakfast with the host, a long drive back to Tashkent. Evening for personal shopping or a final dinner Mumin selects.",
+    "iti.d12.t":"Fri · Departure","iti.d12.h":"Airport, <em>by name.</em>","iti.d12.p":"A relaxed morning. Transfer to Tashkent airport at your hour. The same coordinator who answered your first email signs off the trip.",
+
+    "lang.eyebrow":"Spoken in-house",
+    "lang.title":"Seven languages, <em>under one roof.</em>",
+    "lang.intro":"Every long Anur Tour journey is run by a guide and coordinator who speak the traveller's first language. No agency calls, no translation chain.",
+
+    "visit.eyebrow":"The office",
+    "visit.title":"Tashkent. <em>Open by appointment.</em>",
+    "visit.hoursLabel":"Office hours","visit.hoursVal":"Mon–Fri · 09:00 – 19:00<br/>Sat · 10:00 – 16:00",
+    "visit.phoneLabel":"Office","visit.waLabel":"WhatsApp","visit.emailLabel":"Email","visit.instaLabel":"Instagram","visit.addrLabel":"Address","visit.servicesLabel":"Services",
+    "visit.addr":"Center 5 · Kiyot 82/30<br/>Tashkent · Uzbekistan",
+    "visit.services":"Visa letters · internal flights · transfers · interpreters · custom routes · MICE",
+    "visit.cardLabel":"— Plan with us —",
+    "visit.cardTitle":"A long phone call <em>before any contract.</em>",
+    "visit.cardBody":"Every Anur journey begins with a thirty-minute call with our coordinator. We ask what you read, what you've eaten, what time of day you walk best. Then we draft. No deposit at this stage.",
+    "visit.cardCta":"Email Mumin and Elina",
+    "visit.qb1":"Years operating","visit.qb2":"Languages","visit.qb3":"Reviews · 4.9★",
+
+    "final.eyebrow":"— Plan a journey —",
+    "final.title":"A country, <em>and the people who showed it to you.</em>",
+    "final.p":"Write to Mumin and Elina with two paragraphs about who you are and what you want to see. We answer within twenty-four hours. Your guide's name in the second email.",
+    "final.cta1":"info@anurtour.com","final.cta2":"+998 90 130 22 60",
+
+    "footer.aboutTitle":"— Anur Tour","footer.about":"A Tashkent boutique tour operator since 2008. Private and small-group journeys through Uzbekistan and the Five Stans, in seven languages.",
+    "footer.visitTitle":"— Address","footer.addr1":"Center 5 · Kiyot 82/30","footer.addr2":"Tashkent","footer.addr3":"Uzbekistan",
+    "footer.hoursTitle":"— Hours","footer.h1":"Mon–Fri · 09:00 – 19:00","footer.h2":"Sat · 10:00 – 16:00","footer.h3":"Sun · closed",
+    "footer.contactTitle":"— Contact","footer.note":"Tripadvisor Traveller's Choice 2025 · 4.9 / 5 · 500+ reviews"
+  },
+
+  ru: {
+    "brand.sub":"Ташкент · С 2008",
+    "nav.story":"О компании","nav.tours":"Туры","nav.stans":"Пять Станов","nav.iti":"Маршрут","nav.visit":"Контакты","nav.cta":"Записаться",
+
+    "hero.eyebrow":"Бутик-туроператор Шёлкового пути · С 2008 года",
+    "hero.title":"Семнадцать лет. <em>Пять Станов.</em><br/>Семь языков.",
+    "hero.lede":"Ташкентский бутик-туроператор, основанный <em>Мумином</em> в 2008 году. Мы проектируем частные и малогрупповые путешествия по Узбекистану и Пяти Станам — Самарканд, Бухара, Хива, Памир, Кызылкум — с гидами, с которыми мы работаем без малого двадцать лет.",
+    "hero.cta1":"Спланировать путешествие","hero.badge":"Tripadvisor Traveller's Choice 2025",
+    "hero.stat1":"Лет в работе","hero.stat2":"Отзывов на Tripadvisor","hero.stat3":"Средний рейтинг",
+
+    "marquee.line":"Самарканд <em>·</em> Бухара <em>·</em> Хива <em>·</em> Ташкент <em>·</em> Худжанд <em>·</em> Алматы <em>·</em> Бишкек <em>·</em> Ашхабад <em>·</em>",
+
+    "story.eyebrow":"О компании",
+    "story.title":"Основано в 2008-м. <em>Те же люди по сей день.</em>",
+    "story.intro":"Мумин основал Anur Tour в Ташкенте в год, когда мировой финансовый кризис сделал туризм трудным бизнесом. Семнадцать лет спустя его координаторы — те же, гиды — те же, а семьи, путешествовавшие с ним в 2010-м, теперь отправляют к нему своих детей.",
+    "story.numLabel":"Лет · Ташкент",
+    "story.k1":"Основано","story.k2":"Отзывов","story.k3":"Рейтинг","story.k4":"Языков","story.k5":"География",
+    "story.l1":"Anur Tour — это работа <em>Мумина</em>, его координатора <em>Элины</em> и небольшой команды гидов, с которой Мумин знаком большую часть карьеры.",
+    "story.l2":"Мы не агрегатор. Не маркетплейс. Каждое путешествие проектируем сами, в Ташкенте, с координатором, отвечающим со своего email, и гидом, чьё имя вы узнаете до прилёта.",
+    "story.l3":"Семнадцать лет наша работа — взять серьёзного путешественника, обычно прибывающего с парой недель в запасе, томиком <span class=\"q\">Брюса Чатвина или Роберта Байрона</span> и списком городов, и расписать маршрут, который уважает все три.",
+    "story.l4":"Мы работаем на семи языках, потому что на них говорят наши гости: немецкий, английский, испанский, французский, итальянский, русский, японский. 80% — Европа; остальное — Япония, Индия, Северная Америка. Мы возили группы Royal Geographical Society и семьи, впервые отдыхающие за пределами ЕС.",
+    "story.l5":"Работа одинакова в обоих случаях: длинный телефонный разговор с координатором до поездки, гид, ждущий в аэропорту с табличкой и рабочим английским, тихие, не пафосные отели, рестораны, выбранные Мумином, а не TripAdvisor.",
+    "story.l6":"Если мы работаем правильно, вы забываете, что бронировали тур, — и помните вместо этого страну <em>и людей, которые её вам показали.</em>",
+
+    "tours.eyebrow":"Каталог",
+    "tours.title":"Пять <em>семейств маршрутов.</em>",
+    "tours.intro":"От одного дня в старом Ташкенте до четырёхнедельного траверса всех Пяти Станов. Каждое семейство — это стартовая рамка; конкретный маршрут переписывается под путешественника.",
+    "tours.book":"Спроектировать",
+    "t1.duration":"12 дней","t1.group":"Частный · 1–8 гостей","t1.season":"Круглый год","t1.name":"Классический Шёлковый путь, <em>двенадцать дней.</em>","t1.lede":"Флагманский маршрут: Ташкент, Хива, Бухара, Самарканд, с заездами в Аральский бассейн и хребет Нуратау. Спроектирован Мумином в 2010 году и доработан каждым сезоном с тех пор.","t1.s1":"Ташкент · старый город, музеи, базар Чорсу","t1.s2":"Хива · две ночи внутри стен Ичан-Кала","t1.s3":"Бухара · три ночи · ресторанный список Мумина","t1.s4":"Самарканд · Регистан в три разных часа","t1.s5":"Нуратау · ночь в горном кишлаке, в гостях","t1.price":"От €3 200 / гость",
+    "t2.duration":"3–5 дней","t2.group":"Частный","t2.name":"<em>Короткие</em> кольца","t2.lede":"Классика в сжатом формате. Для тех, кто проездом по делам или на длинные выходные. Точечный отбор, без спешки.","t2.price":"От €780 / гость",
+    "t3.duration":"1 день","t3.group":"Пешком · авто","t3.name":"День в Ташкенте","t3.lede":"Полный день старого и нового Ташкента — Хаст-Имам, Чорсу, метро, советский модернистский квартал, завершение в чайхане, которую посещал дед Мумина.","t3.price":"От €180 / гость",
+    "t4.duration":"14–21 день","t4.group":"Частный","t4.name":"<em>Траверс</em> Пяти Станов","t4.lede":"Узбекистан, Казахстан, Кыргызстан, Туркменистан, Таджикистан — в одном наземном путешествии. Визовая логистика — заранее в нашем офисе.","t4.price":"От €5 400 / гость",
+    "t5.duration":"7–10 дней","t5.group":"Тематический","t5.name":"Тематические","t5.lede":"Гастрономия, текстиль и керамика, суфийская архитектура, советский модернизм. С узкими гидами; для путешественников с исследовательским интересом.","t5.price":"От €2 100 / гость",
+
+    "map.eyebrow":"— Пять Станов · один офис —",
+    "map.title":"Пять границ. <em>Один координатор.</em>",
+    "map.body":"Anur Tour держит рабочие связи в Узбекистане, Казахстане, Кыргызстане, Туркменистане и Таджикистане — логистику пяти офисов под одним координатором в Ташкенте. Визовые письма, переходы границ, внутренние перелёты, трансферы — заранее.",
+
+    "iti.eyebrow":"Образец маршрута · Семейство I",
+    "iti.title":"Двенадцать дней, <em>день за днём.</em>",
+    "iti.intro":"Реальный образец флагманского кольца «Классический Шёлковый путь». Расстояния, категории отелей и время старта публикуем открыто — каждая строка редактируется под вашу поездку.",
+    "iti.badge":"— Образец · 12-дневный флагман —",
+    "iti.h":"Классический Шёлковый путь, <em>частный.</em>",
+    "iti.s1k":"Длительность","iti.s1v":"12 дней · 11 ночей","iti.s2k":"Размер группы","iti.s2v":"1–8 частный","iti.s3k":"Дистанция","iti.s4k":"Отели","iti.s4v":"4★ · бутик","iti.s5k":"Языки гидов","iti.s6k":"Старт от",
+    "iti.cta1":"Доработать под себя",
+    "iti.d1.t":"Пн · Прибытие","iti.d1.h":"Ташкент · <em>прилететь, разместиться, выспаться.</em>","iti.d1.p":"Встреча в аэропорту по имени. Короткий трансфер в тихий отель в посольском квартале. По желанию — вечерняя прогулка по старому Ташкенту с гидом; в противном случае — долгий сон.",
+    "iti.d2.t":"Вт · Ташкент","iti.d2.h":"Старый город, <em>потом метро.</em>","iti.d2.p":"Хаст-Имам, базар Чорсу в правильный час, обед в чайхане, выбранной Мумином, дневной спуск через советские модернистские станции метро.",
+    "iti.d3.t":"Ср · Ташкент → Хива","iti.d3.h":"На запад, <em>утренним рейсом.</em>","iti.d3.p":"Короткий рейс в Ургенч на рассвете; трансфер в Хиву и первая прогулка внутри стен Ичан-Кала до дневной жары. Вечер на крыше внутри цитадели.",
+    "iti.d4.t":"Чт · Хива","iti.d4.h":"Внутри стен, <em>в три световых часа.</em>","iti.d4.p":"Утренний, дневной и вечерний визиты к одним и тем же памятникам — Джума-мечеть, Кухна-Арк, Калта-Минор — увидеть их при трёх разных светах. Текстильная мастерская днём.",
+    "iti.d5.t":"Пт · Хива → Бухара","iti.d5.h":"Через <em>Кызылкум.</em>","iti.d5.p":"Долгий, красивый перегон через красную пустыню с двумя остановками у руин караван-сараев. Пикник из корзины, собранной координатором Мумина в Ташкенте накануне вечером.",
+    "iti.d6.t":"Сб · Бухара","iti.d6.h":"По-и-Калян, <em>и долгий обед.</em>","iti.d6.p":"По-и-Калян, медресе Мир-и-Араб снаружи, Ляби-Хауз в полдень, ужин в ресторане, который Мумин использует десять лет, где менеджер держит столик для наших гостей.",
+    "iti.d7.t":"Вс · Бухара","iti.d7.h":"Ситораи Мохи-Хоса, <em>и еврейский квартал.</em>","iti.d7.p":"Утром — летний дворец эмира; днём — тихие улицы еврейского квартала, с заходом в действующую синагогу. По желанию — мастерская керамики ближе к вечеру.",
+    "iti.d8.t":"Пн · Бухара → Самарканд","iti.d8.h":"<em>Скоростным</em> поездом.","iti.d8.p":"Координатор отвозит на вокзал; два часа на скоростном поезде; первый вечер в Самарканде у мавзолея Гур-Эмир в тёплый час перед закатом.",
+    "iti.d9.t":"Вт · Самарканд","iti.d9.h":"Регистан, <em>в три часа.</em>","iti.d9.p":"Возвращение к той же идее: увидеть самую известную площадь Шёлкового пути на первом свете, в полдень и на закате. Шахи-Зинда поздним утром между двумя визитами.",
+    "iti.d10.t":"Ср · Самарканд → Нуратау","iti.d10.h":"Вверх в <em>горы.</em>","iti.d10.p":"Перегон в хребет Нуратау; ночь в кишлаке, который мы используем двенадцать лет; ужин, приготовленный женой хозяина; звёзды без единого светящегося здания.",
+    "iti.d11.t":"Чт · Нуратау → Ташкент","iti.d11.h":"Вниз в <em>Ташкент.</em>","iti.d11.p":"Утренняя прогулка по кишлаку, завтрак с хозяином, долгий перегон обратно в Ташкент. Вечер — личные покупки или прощальный ужин по выбору Мумина.",
+    "iti.d12.t":"Пт · Отъезд","iti.d12.h":"В аэропорт, <em>по имени.</em>","iti.d12.p":"Спокойное утро. Трансфер в аэропорт Ташкента в ваш час. Тот же координатор, что отвечал на первое письмо, прощается.",
+
+    "lang.eyebrow":"В нашем офисе",
+    "lang.title":"Семь языков, <em>под одной крышей.</em>",
+    "lang.intro":"Каждое длинное путешествие Anur Tour ведёт гид и координатор, говорящие на родном языке путешественника. Никаких агентских звонков, никакой цепочки переводчиков.",
+
+    "visit.eyebrow":"Офис",
+    "visit.title":"Ташкент. <em>По записи.</em>",
+    "visit.hoursLabel":"Часы работы","visit.hoursVal":"Пн–Пт · 09:00 – 19:00<br/>Сб · 10:00 – 16:00",
+    "visit.phoneLabel":"Офис","visit.waLabel":"WhatsApp","visit.emailLabel":"Эл. почта","visit.instaLabel":"Instagram","visit.addrLabel":"Адрес","visit.servicesLabel":"Услуги",
+    "visit.addr":"Центр 5 · Киёт 82/30<br/>Ташкент · Узбекистан",
+    "visit.services":"Визовые письма · внутренние перелёты · трансферы · переводчики · кастомные маршруты · MICE",
+    "visit.cardLabel":"— Спланировать с нами —",
+    "visit.cardTitle":"Длинный звонок <em>до любого договора.</em>",
+    "visit.cardBody":"Каждое путешествие Anur начинается с тридцатиминутного звонка координатора. Мы спрашиваем, что вы читаете, что ели, в какое время суток вы лучше ходите. Потом — черновик. Без депозита на этой стадии.",
+    "visit.cardCta":"Написать Мумину и Элине",
+    "visit.qb1":"Лет работы","visit.qb2":"Языков","visit.qb3":"Отзывов · 4.9★",
+
+    "final.eyebrow":"— Спланировать путешествие —",
+    "final.title":"Страна — <em>и люди, которые её вам показали.</em>",
+    "final.p":"Напишите Мумину и Элине двумя абзацами о том, кто вы и что хотите увидеть. Мы отвечаем в течение суток. Имя вашего гида — во втором письме.",
+    "final.cta1":"info@anurtour.com","final.cta2":"+998 90 130 22 60",
+
+    "footer.aboutTitle":"— Anur Tour","footer.about":"Ташкентский бутик-туроператор с 2008 года. Частные и малогрупповые путешествия по Узбекистану и Пяти Станам, на семи языках.",
+    "footer.visitTitle":"— Адрес","footer.addr1":"Центр 5 · Киёт 82/30","footer.addr2":"Ташкент","footer.addr3":"Узбекистан",
+    "footer.hoursTitle":"— Часы","footer.h1":"Пн–Пт · 09:00 – 19:00","footer.h2":"Сб · 10:00 – 16:00","footer.h3":"Вс · выходной",
+    "footer.contactTitle":"— Контакты","footer.note":"Tripadvisor Traveller's Choice 2025 · 4.9 / 5 · 500+ отзывов"
+  },
+
+  uz: {
+    "brand.sub":"Toshkent · 2008-yildan",
+    "nav.story":"Kompaniya","nav.tours":"Yo'nalishlar","nav.stans":"Besh Stan","nav.iti":"Marshrut","nav.visit":"Aloqa","nav.cta":"Yozilish",
+
+    "hero.eyebrow":"Butik Buyuk ipak yo'li tur operatori · 2008-yildan",
+    "hero.title":"O'n yetti yil. <em>Besh Stan.</em><br/>Yetti til.",
+    "hero.lede":"Toshkentdagi butik tur-operator, <em>Mumin</em> tomonidan 2008-yilda asos solingan. Biz O'zbekiston va Besh Stan bo'ylab — Samarqand, Buxoro, Xiva, Pomir, Qizilqum — xususiy va kichik guruhli sayohatlarni loyihalaymiz, deyarli yigirma yildan beri ishlab kelayotgan gidlar bilan.",
+    "hero.cta1":"Sayohatni rejalashtirish","hero.badge":"Tripadvisor Traveller's Choice 2025",
+    "hero.stat1":"Yillik faoliyat","hero.stat2":"Tripadvisor sharhlari","hero.stat3":"O'rtacha reyting",
+
+    "marquee.line":"Samarqand <em>·</em> Buxoro <em>·</em> Xiva <em>·</em> Toshkent <em>·</em> Xo'jand <em>·</em> Almati <em>·</em> Bishkek <em>·</em> Asgabat <em>·</em>",
+
+    "story.eyebrow":"Kompaniya haqida",
+    "story.title":"2008-yilda asos solingan. <em>Bugungacha o'sha odamlar olib boradi.</em>",
+    "story.intro":"Mumin Anur Tour'ni Toshkentda jahon moliyaviy inqirozi turizmni qiyin biznesga aylantirgan yili boshladi. O'n yetti yildan keyin uning koordinatorlari o'sha, gidlar o'sha, va 2010-yilda u bilan sayohat qilgan oilalar endi farzandlarini yuborishadi.",
+    "story.numLabel":"Yil · Toshkent",
+    "story.k1":"Asos solingan","story.k2":"Sharhlar","story.k3":"Reyting","story.k4":"Tillar","story.k5":"Geografiya",
+    "story.l1":"Anur Tour — bu <em>Mumin</em>, uning koordinatori <em>Elina</em> va Mumin karyerasining katta qismida tanigan kichik gidlar guruhining ishi.",
+    "story.l2":"Biz marketpleys emasmiz. Tavsiya agregatori emasmiz. Har bir sayohatni o'zimiz Toshkentda loyihalaymiz — koordinator o'z elektron pochtasini o'zi javobini yozadi, gidning ismini esa siz qo'nishdan oldin bilasiz.",
+    "story.l3":"O'n yetti yil davomida bizning ishimiz — jiddiy sayohatchini olish (odatda u bir necha haftaga keladi, qo'lida <span class=\"q\">Bryus Chatvin yoki Robert Bayron</span> kitobi, va shaharlar ro'yxati) — va uchchalasiga hurmat ko'rsatadigan marshrut tuzish.",
+    "story.l4":"Biz yetti tilda ishlaymiz, chunki sayohatchilarimiz shu tillarda gaplashishadi: nemis, ingliz, ispan, fransuz, italyan, rus, yapon. Mehmonlarimizning 80% Yevropadan; qolgani Yaponiya, Hindiston, Shimoliy Amerikadan. Biz Royal Geographical Society guruhlarini va Yevropadan tashqarida ilk dam olishlariga chiqayotgan oilalarni olib kelganmiz.",
+    "story.l5":"Ish ikkala holatda ham bir xil: sayohatdan oldin koordinator bilan uzun telefon suhbati, taxta va ishlatib bo'ladigan inglizcha bilan aeroportda kutib turgan gid, dabdabali emas tinch otellar, TripAdvisor emas, Mumin tanlagan restoranlar.",
+    "story.l6":"Agar ishimizni to'g'ri qilsak, siz tur bron qilganingizni unutasiz — va o'rniga mamlakatni eslaysiz <em>va sizga uni ko'rsatgan odamlarni.</em>",
+
+    "tours.eyebrow":"Katalog",
+    "tours.title":"Besh <em>sayohat oilasi.</em>",
+    "tours.intro":"Eski Toshkentda bitta tushdan tortib, butun besh Stan bo'ylab to'rt haftalik traversgacha. Har bir oila — boshlang'ich ramka; aniq marshrut sayohatchi uchun qayta yoziladi.",
+    "tours.book":"Loyihalash",
+    "t1.duration":"12 kun","t1.group":"Xususiy · 1–8 mehmon","t1.season":"Yil bo'yi","t1.name":"Klassik Buyuk ipak yo'li, <em>o'n ikki kun.</em>","t1.lede":"Flagman halqasi: Toshkent, Xiva, Buxoro, Samarqand, Orol havzasi va Nurota tizmasiga sayohatlar bilan. 2010-yilda Mumin tomonidan loyihalangan va shu paytdan beri har mavsum sayqallangan.","t1.s1":"Toshkent · eski shahar, muzeylar, Chorsu bozori","t1.s2":"Xiva · Ichan Qal'a devorlari ichida ikki kecha","t1.s3":"Buxoro · uch kecha · Mumin'ning restoran ro'yxati","t1.s4":"Samarqand · Registon uch xil soatda","t1.s5":"Nurota · tog' qishlog'ida tunash","t1.price":"€3 200 / mehmondan","t2.duration":"3–5 kun","t2.group":"Xususiy","t2.name":"<em>Qisqa</em> halqalar","t2.lede":"Klassikani siqilgan formatda. Ish bilan o'tib ketayotganlar yoki uzun dam olish kunlari oynasi bo'lganlar uchun. Tanlab olingan, shoshilmasdan.","t2.price":"€780 / mehmondan",
+    "t3.duration":"1 kun","t3.group":"Piyoda · avto","t3.name":"Toshkentda kun","t3.lede":"Eski va yangi Toshkentning to'liq kuni — Hast-Imom, Chorsu, metro, sovet modernistik kvartali, Mumin'ning bobosi yurgan choyxonada yakunlanadi.","t3.price":"€180 / mehmondan",
+    "t4.duration":"14–21 kun","t4.group":"Xususiy","t4.name":"<em>Besh Stan</em> traversi","t4.lede":"O'zbekiston, Qozog'iston, Qirg'iziston, Turkmaniston, Tojikiston — bitta quruqlik bo'ylab sayohatda birlashtirilgan. Vizalar bo'yicha logistika ofisimizda oldindan hal qilinadi.","t4.price":"€5 400 / mehmondan",
+    "t5.duration":"7–10 kun","t5.group":"Tematik","t5.name":"Tematik sayohatlar","t5.lede":"Gastronomiya, to'qimachilik va keramika, so'fiy me'morchilik, sovet modernizmi. Ixtisoslashgan gidlar bilan; tadqiqot qiziqishi bo'lgan sayohatchilar uchun.","t5.price":"€2 100 / mehmondan",
+
+    "map.eyebrow":"— Besh Stan · bitta ofis —",
+    "map.title":"Besh chegara. <em>Bitta koordinator.</em>",
+    "map.body":"Anur Tour O'zbekiston, Qozog'iston, Qirg'iziston, Turkmaniston va Tojikistonda ishchi aloqalarni saqlab turadi — Toshkentda bitta koordinator nazoratida besh ofislik logistika. Vizali xatlar, chegaralar, ichki reyslar, transferlar — oldindan.",
+
+    "iti.eyebrow":"Marshrut namunasi · I oila",
+    "iti.title":"O'n ikki kun, <em>kun bo'yi.</em>",
+    "iti.intro":"«Klassik Buyuk ipak yo'li» flagman halqasidan haqiqiy namuna. Masofalar, otel toifalari va boshlanish vaqtlari ochiq — har bir qator sizning sayohatingiz uchun tahrirlanadi.",
+    "iti.badge":"— Namuna · 12-kunlik flagman —",
+    "iti.h":"Klassik Buyuk ipak yo'li, <em>xususiy.</em>",
+    "iti.s1k":"Davomiyligi","iti.s1v":"12 kun · 11 kecha","iti.s2k":"Guruh hajmi","iti.s2v":"1–8 xususiy","iti.s3k":"Masofa","iti.s4k":"Mehmonxonalar","iti.s4v":"4★ · butik","iti.s5k":"Gid tillari","iti.s6k":"Boshlanadi",
+    "iti.cta1":"O'zingiz uchun moslang",
+    "iti.d1.t":"Du · Kelish","iti.d1.h":"Toshkent · <em>kelish, joylashish, uxlash.</em>","iti.d1.p":"Aeroportda ism bo'yicha kutib olish. Elchixonalar kvartalida tinch otelga qisqa transfer. Iltimos bo'lsa — shahar gidi bilan eski Toshkent bo'ylab kechki sayr; aks holda — uzun uyqu.",
+    "iti.d2.t":"Se · Toshkent","iti.d2.h":"Eski shahar, <em>keyin metro.</em>","iti.d2.p":"Hast-Imom, Chorsu bozori to'g'ri soatda, Mumin tanlagan choyxonada tushlik, sovet modernistik metro stansiyalari bo'ylab tushish.",
+    "iti.d3.t":"Ch · Toshkent → Xiva","iti.d3.h":"G'arbga, <em>ertalabki reys bilan.</em>","iti.d3.p":"Ertalab Urganchga qisqa parvoz; Xivaga transfer va Ichan Qal'a devorlari ichida birinchi sayr — kun issig'idan oldin. Kechqurun qal'a ichidagi tom terasada.",
+    "iti.d4.t":"Pa · Xiva","iti.d4.h":"Devorlar ichida, <em>uch yorug' soatda.</em>","iti.d4.p":"Bir xil yodgorliklarga ertalabki, kunduzgi va kechki tashrif — Juma masjidi, Kuhna Ark, Kalta Minor — uchta turli yorug'da ko'rish. Tushdan keyin — to'qimachilik ustaxonasi.",
+    "iti.d5.t":"Ju · Xiva → Buxoro","iti.d5.h":"<em>Qizilqum</em> bo'ylab.","iti.d5.p":"Qizil cho'l bo'ylab uzun, go'zal yo'l, ikki karvonsaroy xarobalari yonida to'xtash bilan. Mumin koordinatori Toshkentda kechqurun tayyorlagan savatdan piknik tushlik.",
+    "iti.d6.t":"Sh · Buxoro","iti.d6.h":"Po-i-Kalon, <em>va uzun tushlik.</em>","iti.d6.p":"Po-i-Kalon, Mir-i-Arab madrasasi tashqaridan, Lab-i-Hovuz tushda, Mumin o'n yildan beri foydalanadigan restoranda kechki ovqat — u yerda menejer mehmonlarimiz uchun stol saqlaydi.",
+    "iti.d7.t":"Ya · Buxoro","iti.d7.h":"Sitorai Mohi-Xosa, <em>va yahudiy kvartali.</em>","iti.d7.p":"Ertalab — amir saroyi; tushdan keyin yahudiy kvartalining tinch ko'chalari bo'ylab sayr, hali ham faoliyat ko'rsatayotgan ibodatxonaga qarash bilan. Iltimos bo'lsa — kechroq keramika ustaxonasi.",
+    "iti.d8.t":"Du · Buxoro → Samarqand","iti.d8.h":"<em>Tezyurar</em> poyezd bilan.","iti.d8.p":"Koordinator vokzalga olib boradi; tezyurar poyezdda ikki soat; Samarqandda birinchi kech — Go'ri Amir maqbarasida quyosh botishidan oldingi iliq soatda.",
+    "iti.d9.t":"Se · Samarqand","iti.d9.h":"Registon, <em>uch soatda.</em>","iti.d9.p":"O'sha g'oyaga qaytish: Buyuk ipak yo'lining eng mashhur maydonini birinchi yorug'da, tushda va quyosh botishida ko'rish. Ikki tashrif orasida ertalab kech — Shohi Zinda.",
+    "iti.d10.t":"Ch · Samarqand → Nurota","iti.d10.h":"Tog'larga <em>yuqoriga.</em>","iti.d10.p":"Nurota tizmasiga yo'l; biz o'n ikki yildan beri foydalanayotgan qishloqda tunash; uy egasining xotini tomonidan pishirilgan kechki ovqat; bironta yoritilgan binosiz yulduzlar.",
+    "iti.d11.t":"Pa · Nurota → Toshkent","iti.d11.h":"<em>Toshkentga</em> pastga.","iti.d11.p":"Qishloq bo'ylab ertalabki sayr, uy egasi bilan nonushta, Toshkentga uzoq qaytish. Kechqurun — shaxsiy xaridlar yoki Mumin tanlagan vidolashish kechki ovqati.",
+    "iti.d12.t":"Ju · Ketish","iti.d12.h":"Aeroportga, <em>ism bo'yicha.</em>","iti.d12.p":"Tinch ertalab. Sizning soatingizda Toshkent aeroportiga transfer. Birinchi xatingizga javob bergan o'sha koordinator vidolashadi.",
+
+    "lang.eyebrow":"Bizning ofisimizda",
+    "lang.title":"Yetti til, <em>bitta tom ostida.</em>",
+    "lang.intro":"Anur Tour'ning har bir uzun sayohati sayohatchining ona tilida gaplashadigan gid va koordinator tomonidan olib boriladi. Agentlik qo'ng'iroqlari yo'q, tarjima zanjiri yo'q.",
+
+    "visit.eyebrow":"Ofis",
+    "visit.title":"Toshkent. <em>Yozilish bo'yicha.</em>",
+    "visit.hoursLabel":"Ish soatlari","visit.hoursVal":"Du–Ju · 09:00 – 19:00<br/>Sha · 10:00 – 16:00",
+    "visit.phoneLabel":"Ofis","visit.waLabel":"WhatsApp","visit.emailLabel":"Pochta","visit.instaLabel":"Instagram","visit.addrLabel":"Manzil","visit.servicesLabel":"Xizmatlar",
+    "visit.addr":"Markaz 5 · Qiyot 82/30<br/>Toshkent · O'zbekiston",
+    "visit.services":"Vizali xatlar · ichki reyslar · transferlar · tarjimonlar · maxsus marshrutlar · MICE",
+    "visit.cardLabel":"— Biz bilan rejalashtirish —",
+    "visit.cardTitle":"Har qanday shartnomadan oldin <em>uzun qo'ng'iroq.</em>",
+    "visit.cardBody":"Har bir Anur sayohati koordinator bilan o'ttiz daqiqalik qo'ng'iroqdan boshlanadi. Biz nima o'qiyotganingizni, nima yeb ko'rganingizni, kunning qaysi vaqtida yaxshi yurganingizni so'raymiz. Keyin loyiha. Bu bosqichda omonat yo'q.",
+    "visit.cardCta":"Mumin va Elinaga yozish",
+    "visit.qb1":"Yillik ish","visit.qb2":"Tillar","visit.qb3":"Sharhlar · 4.9★",
+
+    "final.eyebrow":"— Sayohatni rejalashtirish —",
+    "final.title":"Mamlakat — <em>va sizga uni ko'rsatgan odamlar.</em>",
+    "final.p":"Mumin va Elinaga ikki paragraf yozing — kim ekanligingiz va nimani ko'rmoqchi ekanligingiz haqida. Biz bir kun ichida javob beramiz. Gidingiz ismi — ikkinchi xatda.",
+    "final.cta1":"info@anurtour.com","final.cta2":"+998 90 130 22 60",
+
+    "footer.aboutTitle":"— Anur Tour","footer.about":"Toshkentdagi butik tur-operator, 2008-yildan. O'zbekiston va Besh Stan bo'ylab xususiy va kichik guruhli sayohatlar, yetti tilda.",
+    "footer.visitTitle":"— Manzil","footer.addr1":"Markaz 5 · Qiyot 82/30","footer.addr2":"Toshkent","footer.addr3":"O'zbekiston",
+    "footer.hoursTitle":"— Soatlar","footer.h1":"Du–Ju · 09:00 – 19:00","footer.h2":"Sha · 10:00 – 16:00","footer.h3":"Ya · dam olish",
+    "footer.contactTitle":"— Aloqa","footer.note":"Tripadvisor Traveller's Choice 2025 · 4.9 / 5 · 500+ sharhlar"
+  }
+};
+
+const SUPPORTED = ['en','ru','uz'];
+function pickInitialLang(){
+  const saved = localStorage.getItem('anur_lang');
+  if (saved && SUPPORTED.includes(saved)) return saved;
+  const nav = (navigator.language || 'en').toLowerCase();
+  if (nav.startsWith('ru')) return 'ru';
+  if (nav.startsWith('uz')) return 'uz';
+  return 'en';
+}
+function applyLang(lang){
+  if (!SUPPORTED.includes(lang)) lang = 'en';
+  const dict = I18N[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] != null) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    if (dict[key] != null) el.innerHTML = dict[key];
+  });
+  if (lang === 'ru') document.title = 'Anur Tour — Бутик-туроператор Шёлкового пути · Ташкент, с 2008';
+  else if (lang === 'uz') document.title = "Anur Tour — Butik Buyuk ipak yo'li tur operatori · Toshkent, 2008-yildan";
+  else document.title = "Anur Tour — Boutique Silk Road Travel · Tashkent, Since 2008";
+  document.querySelectorAll('.lang-switch button').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+  });
+  localStorage.setItem('anur_lang', lang);
+}
+document.querySelectorAll('.lang-switch button').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+});
+applyLang(pickInitialLang());
+document.getElementById('yr').textContent = new Date().getFullYear();
+const navBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+navBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.addEventListener('click', e => { if (e.target.tagName === 'A') navLinks.classList.remove('open'); });
+</script>
+
+<!-- MOTION — full showcase -->
+<script type="module">
+  import { animate, stagger, inView, scroll } from "https://cdn.jsdelivr.net/npm/motion@latest/+esm";
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Scroll progress */
+  scroll(animate("#progressBar", { scaleX: [0, 1] }, { ease: "linear" }));
+
+  /* Nav theme switch by section */
+  const nav = document.getElementById('nav');
+  const lightSections = document.querySelectorAll('.story, .tours, .itinerary, .languages-strip, .visit');
+  const checkNavTheme = () => {
+    const navHeight = 80;
+    let isLight = false;
+    lightSections.forEach(s => {
+      const r = s.getBoundingClientRect();
+      if (r.top < navHeight && r.bottom > navHeight) isLight = true;
+    });
+    nav.classList.toggle('light', isLight);
+  };
+  window.addEventListener('scroll', checkNavTheme, { passive: true });
+  checkNavTheme();
+
+  if (!reducedMotion) {
+    /* Hero title char entrance */
+    const heroTitle = document.querySelector('.hero-title');
+    if (heroTitle) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = heroTitle.innerHTML;
+      function wrapChars(node) {
+        const out = document.createDocumentFragment();
+        node.childNodes.forEach(child => {
+          if (child.nodeType === 3) {
+            child.textContent.split('').forEach(c => {
+              if (c === ' ') out.appendChild(document.createTextNode(' '));
+              else {
+                const span = document.createElement('span');
+                span.className = 'ch';
+                span.style.display = 'inline-block';
+                span.style.willChange = 'transform, opacity';
+                span.textContent = c;
+                out.appendChild(span);
+              }
+            });
+          } else if (child.nodeType === 1) {
+            if (child.tagName === 'BR') out.appendChild(child.cloneNode(true));
+            else {
+              const clone = child.cloneNode(false);
+              clone.appendChild(wrapChars(child));
+              out.appendChild(clone);
+            }
+          }
+        });
+        return out;
+      }
+      heroTitle.innerHTML = '';
+      heroTitle.appendChild(wrapChars(tmp));
+      animate(
+        heroTitle.querySelectorAll('.ch'),
+        { opacity: [0, 1], y: ['100%', '0%'] },
+        { delay: stagger(0.018, { startDelay: 0.2 }), type: 'spring', stiffness: 110, damping: 20 }
+      );
+    }
+
+    /* Generic fade */
+    document.querySelectorAll('[data-anim="fade"]').forEach((el, i) => {
+      el.style.opacity = '0';
+      animate(el, { opacity: [0, 1], y: [16, 0] }, { duration: 0.85, ease: [0.2, 0.8, 0.2, 1], delay: 0.4 + i * 0.06 });
+    });
+
+    /* Counters */
+    document.querySelectorAll('[data-counter]').forEach(el => {
+      const target = parseInt(el.getAttribute('data-counter'), 10);
+      const finalHTML = el.innerHTML;
+      animate(0, target, {
+        duration: 1.8,
+        ease: [0.2, 0.8, 0.2, 1],
+        delay: 0.7,
+        onUpdate: latest => { el.textContent = Math.floor(latest); },
+        onComplete: () => { el.innerHTML = finalHTML; }
+      });
+    });
+
+    /* Big story counter */
+    const bigNum = document.querySelector('[data-counter-big]');
+    if (bigNum) {
+      const target = parseInt(bigNum.getAttribute('data-counter-big'), 10);
+      const finalHTML = bigNum.innerHTML;
+      let played = false;
+      inView(bigNum, () => {
+        if (played) return;
+        played = true;
+        animate(0, target, {
+          duration: 1.4,
+          ease: [0.2, 0.8, 0.2, 1],
+          onUpdate: l => { bigNum.textContent = Math.floor(l); },
+          onComplete: () => { bigNum.innerHTML = finalHTML; }
+        });
+      }, { margin: "0px 0px -80px 0px" });
+    }
+
+    /* Mouse-tracked compass needle */
+    const compass = document.getElementById('heroCompass');
+    const needle = compass ? compass.querySelector('.needle') : null;
+    if (compass && needle) {
+      let targetRot = 0;
+      document.addEventListener('mousemove', e => {
+        const rect = compass.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        targetRot = Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI) + 90;
+      });
+      let currentRot = 0;
+      function tick() {
+        currentRot += (targetRot - currentRot) * 0.06;
+        needle.style.transform = `rotate(${currentRot}deg)`;
+        requestAnimationFrame(tick);
+      }
+      tick();
+
+      // also drift the whole compass with mouse
+      let mx = 0, my = 0;
+      document.addEventListener('mousemove', e => {
+        mx = (e.clientX / window.innerWidth - 0.5) * 30;
+        my = (e.clientY / window.innerHeight - 0.5) * 30;
+      });
+      function drift() {
+        animate(compass, { x: mx, y: my }, { type: 'spring', stiffness: 30, damping: 18, restSpeed: 0.001 });
+      }
+      setInterval(drift, 100);
+    }
+
+    /* Coordinate labels parallax */
+    document.querySelectorAll('.coord').forEach((el, i) => {
+      scroll(
+        animate(el, { y: [0, -40 - i * 10] }, { ease: "linear" }),
+        { target: document.querySelector(".hero"), offset: ["start start", "end start"] }
+      );
+    });
+
+    /* Marquee */
+    const track = document.getElementById('marqueeTrack');
+    if (track) {
+      const marqueeAnim = animate(track, { x: ["0%", "-50%"] }, { duration: 32, ease: "linear", repeat: Infinity });
+      track.parentElement.addEventListener('mouseenter', () => marqueeAnim.speed = 0.2);
+      track.parentElement.addEventListener('mouseleave', () => marqueeAnim.speed = 1);
+    }
+
+    /* Line reveals */
+    document.querySelectorAll('[data-anim="line"]').forEach(line => {
+      line.style.opacity = '0';
+      inView(line, () => {
+        animate(line, { opacity: [0, 1], y: [18, 0] }, { duration: 0.85, ease: [0.2, 0.8, 0.2, 1] });
+      }, { margin: "0px 0px -120px 0px" });
+    });
+
+    /* 3D tilt for tour cards */
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        animate(card, { rotateX: -y * 4, rotateY: x * 4, scale: 1.005 }, { type: 'spring', stiffness: 200, damping: 22 });
+      });
+      card.addEventListener('mouseleave', () => {
+        animate(card, { rotateX: 0, rotateY: 0, scale: 1 }, { type: 'spring', stiffness: 200, damping: 24 });
+      });
+    });
+
+    /* Magnetic CTA */
+    const magBtn = document.getElementById('magneticBtn');
+    if (magBtn) {
+      const wrap = magBtn.parentElement;
+      wrap.addEventListener('mousemove', e => {
+        const rect = wrap.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width/2) * 0.4;
+        const y = (e.clientY - rect.top - rect.height/2) * 0.5;
+        animate(magBtn, { x, y }, { type: 'spring', stiffness: 150, damping: 15 });
+      });
+      wrap.addEventListener('mouseleave', () => {
+        animate(magBtn, { x: 0, y: 0 }, { type: 'spring', stiffness: 200, damping: 18 });
+      });
+    }
+
+    /* Map route path drawing */
+    const route = document.getElementById('route');
+    if (route) {
+      const len = route.getTotalLength ? route.getTotalLength() : 1000;
+      route.style.strokeDasharray = len;
+      route.style.strokeDashoffset = len;
+      inView(document.getElementById('mapSvg'), () => {
+        animate(route, { strokeDashoffset: [len, 0] }, { duration: 2.4, ease: [0.2, 0.8, 0.2, 1] });
+      }, { margin: "0px 0px -120px 0px" });
+    }
+
+    /* Itinerary days reveal on scroll */
+    document.querySelectorAll('.iti-day').forEach((day, i) => {
+      day.style.opacity = '0';
+      inView(day, () => {
+        animate(day, { opacity: [0, 1], x: [12, 0] }, { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] });
+      }, { margin: "0px 0px -100px 0px" });
+    });
+
+    /* Tour cards reveal */
+    inView('.tour-grid', el => {
+      const items = Array.from(el.children);
+      items.forEach(it => { it.style.opacity = '0'; });
+      animate(items, { opacity: [0, 1], y: [16, 0] }, { delay: stagger(0.07), type: 'spring', stiffness: 100, damping: 22 });
+    }, { margin: "0px 0px -80px 0px" });
+
+    /* Language cells */
+    inView('.lang-row', el => {
+      const items = Array.from(el.children);
+      items.forEach(it => { it.style.opacity = '0'; });
+      animate(items, { opacity: [0, 1], y: [10, 0] }, { delay: stagger(0.05), duration: 0.5 });
+    }, { margin: "0px 0px -80px 0px" });
+
+    /* Wordmark reveal */
+    inView('.wordmark', el => {
+      animate(el, { y: ["18%", "0%"], opacity: [0, 1] }, { duration: 1.1, ease: [0.2, 0.8, 0.2, 1] });
+    }, { margin: "0px 0px -80px 0px" });
+
+    /* Button press */
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('mousedown', () => animate(btn, { scale: 0.97 }, { duration: 0.08 }));
+      btn.addEventListener('mouseup', () => animate(btn, { scale: 1 }, { type: 'spring', stiffness: 380, damping: 18 }));
+      btn.addEventListener('mouseleave', () => animate(btn, { scale: 1 }, { duration: 0.15 }));
+    });
+  } else {
+    document.querySelectorAll('[data-anim], [data-anim="line"], [data-stagger]').forEach(el => { el.style.opacity = '1'; });
+    document.querySelectorAll('.iti-day, .tour-grid > *, .lang-row > *').forEach(el => { el.style.opacity = '1'; });
+  }
+</script>
+</body>
+</html>
